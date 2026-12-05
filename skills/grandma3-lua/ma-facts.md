@@ -19,6 +19,8 @@ Only what a probe or a build log showed. "UNTESTED" = never run on a console. Wh
   with `io.open` / `loadfile` are not. Embed the modules as long strings `[=====[ ... ]=====]` in the ONE component file and `load(src, "@name", "t", env)` them;
   let the disk files win when ALL are present (development), log which was used. Re-import the plugin before going to a console.
 
+- Re-import a plugin by command (verified over OSC, 2.5.1.1): `Delete Plugin n /NoConfirm` then `Import Plugin Library "Name.xml" At Plugin n` - the xml's ComponentLua file is read from the same library folder (local or the selected USB drive) and embedded in the show.
+
 ## Objects from Lua
 - Children: `parent:Append(class)` (not `Create`): macro line `m:Append()` + `l:Set("Command", c)`; recipe line `part:Append("StandardRecipe")` (no pop-up); empty layout element `layout:Append()`.
 - Pool `Create(n)` fails for high numbers -> `Cmd("Store Macro n")` then `pool[n]`.
@@ -81,7 +83,7 @@ Only what a probe or a build log showed. "UNTESTED" = never run on a console. Wh
 - One cue can hold many recipe lines, each with its OWN MAtricks: each line runs with its own delay / fade (verified 2.5.1.1). `Assign ... At Sequence S Cue C`
   into a cue that already has lines appends the next Part 0.k. To freeze a press: copy the live MAtricks to a new number and reference that one.
 - MAtricks timing fields: "None" = no value, the fade of an earlier line on the same fixtures can win; an explicit 0 makes the line snap.
-- Colours split over fixtures inside one group: recipe lines on the same group with MAtricks `XGroup n` and property `"X" k` (k = 1..n) - line k reaches every n-th fixture.
+- Colours split over fixtures inside one group: recipe lines on the same group with MAtricks `XGroup n` and property `"X" k` (k = 1..n) - line k reaches every n-th fixture. With `XWings 2` on the same MAtricks the order mirrors (1-2-3-3-2-1) ; rotating which preset gets X 1..n moves a colour to the middle.
 - `Goto` to a cue uses only that cue's timing (the cues jumped over do not play).
 - A group stored from a selection keeps its Selection Grid (MAtricks X/Y work on it as on the grid).
 - Sequence props by command: `Priority` "LTP" / "Swap" / "High"..., `OFFWHENOVERRIDDEN` "No", `SpeedScale` Div2 / One / Mul2 (not Half / x2), `SpeedMaster` = the master's current NAME ("Speed1" silently fails after a rename), `PlaybackMaster` = master name via Lua `seq:Set("PlaybackMaster", name)`, `PreferCueAppearance` (Lua), `Wrap` (scan the property names for "WRAP").
@@ -100,6 +102,8 @@ Only what a probe or a build log showed. "UNTESTED" = never run on a console. Wh
 ## Presets, attributes
 - Write a value: `Attribute "<logical channel>" At Absolute Decimal24 <dmx>` (sub-function names like `Gobo2PosRotate` are refused -> logical channel). `Attribute "ColorRGB_R" At Absolute Percent n` reaches fixtures AND cells.
 - Store: `Store Preset p.n /Global|/Universal|/Selective /Overwrite`; another fixture type joins with `/Global /Merge`. One Global preset holds several types.
+- `Copy Preset a At Preset b /Merge /NoConfirm` with a holding ONE fixture type changes only that type in b ; a running recipe on b follows at once
+  (verified 2.5.1.1: per-type "focus sets" copied onto the live zoom presets when a gobo goes out).
   Universal dimmer works across types; Universal ZOOM does NOT (values differ per type) -> zoom Global with every type merged.
 - Empty preset check: `GetPresetData(h, false, true)` returns a non-table for an empty preset (AutoCreate / Show Creator can make empty presets).
 - Verify a preset by recalling it (`At DataPool 2 Preset p.n` on a group, read the programmer); compare by channel, not by attribute name.
@@ -139,6 +143,7 @@ Only what a probe or a build log showed. "UNTESTED" = never run on a console. Wh
 - MA symbols: `Image 2.<n>` (pool 2 = Symbols), names like `[number_1_white_png]`, files in `gma3_2.5.1\shared\resource\lib_symbols\symbols\` (number_N_white / _black, calculator_white, arrows...).
   Find one: from a known appearance `ap:Get("Image"):Parent()` = the pool, then by name. Set: `ap:Set("Image", handle)` works (read back the name).
 - Appearances: `ShowData().Appearances[n]` (global, not DataPool). Props IMAGE, IMAGEMODE ("Stretch"/"Bar"), IMAGER/G/B/ALPHA, BACKR/G/B/ALPHA. `h.Image = handle`, `h.BackR = 0..255` from Lua.
+- A group's own appearance (`Assign Appearance n At Group g`): `DataPool().Groups[g]:Get("appearance")` = the handle, nil when none ; read its BackR/G/B to reuse the colour.
   `Assign Appearance "Name" At Macro a + b If Tag "T"` (by name or number). `Set Appearance a Property "Color" At Appearance b` copies only the image tint.
   Tags work on appearances. Setting `el.appearance` of a LAYOUT ELEMENT from Lua did not work: use `Assign Appearance n At Layout L.<i>`.
 - A sequence on a layout shows its own appearance while off, the cue's while on when `PreferCueAppearance` = true (per-cue pictures: beat / width / speed pickers).
