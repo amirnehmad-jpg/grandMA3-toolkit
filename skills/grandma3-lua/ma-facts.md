@@ -36,7 +36,7 @@ Only what a probe or a build log showed. "UNTESTED" = never run on a console. Wh
 - `... If Tag "T"` filters the target list. No match at all = "Illegal object" pop-up -> keep a "park" object in every list that always carries the tag.
 - Tags on macro LINES: `Assign Tag "T" At Macro 1301.2`; switch many lines: `Set Macro a Thru b.* Property "Enabled" "No" If Tag "T"`.
 - `$VAR` unquoted expands (also as object number, as the command word: `$CMD DataPool 3 Sequence $N`). Inside quotes: not expanded. Not inside a variable name. Adjacent numeric vars are ADDED (`$A$B` 2100+30).
-- `SetUserVariable "X" (prompt?)` opens a text input window (the `( )` syntax).
+- `SetUserVariable "X" (prompt?)` opens a text input window (the `( )` syntax). Any macro line with `( text )` asks the same way; Esc in that window stops the whole macro (a cheap "are you sure" before a wipe).
 - A macro line "Macro n" (or `Go+ DataPool d Macro n`) does NOT finish n before the caller's next line: n runs after (verified 25 Nov: a sub-macro that set variables, then a line reading them, saw the old values). Chain by calling the next step at the END of the sub-macro.
 - A variable can be the command word of a line: `$DS_CL Sequence 26 Cue 3` with DS_CL = "Goto" (LIVE) or "List" (only prints) = a conditional Goto as the FIRST line of a tap, no sub-macro (verified 25 Nov).
 - Every macro line costs time: a Goto after ~25 lines of bookkeeping (appearances, variables, MAtricks copies) came ~0.5 s late in the 3D. Put the Goto first; avoid MAtricks copies on a tap.
@@ -78,6 +78,12 @@ Only what a probe or a build log showed. "UNTESTED" = never run on a console. Wh
 - `SelectionMode` "Normal" (values reach sub-fixtures) / "Strict" (masters only).
 - Recipe lines have their own MAtricks fields; writing cue lines at show time freezes the screen 1-2 s (Total Reference Update) - use MAtricks objects.
 - A recipe that references a MAtricks object reacts LIVE to changes of it (prep / live MAtricks split).
+- One cue can hold many recipe lines, each with its OWN MAtricks: each line runs with its own delay / fade (verified 2.5.1.1). `Assign ... At Sequence S Cue C`
+  into a cue that already has lines appends the next Part 0.k. To freeze a press: copy the live MAtricks to a new number and reference that one.
+- MAtricks timing fields: "None" = no value, the fade of an earlier line on the same fixtures can win; an explicit 0 makes the line snap.
+- Colours split over fixtures inside one group: recipe lines on the same group with MAtricks `XGroup n` and property `"X" k` (k = 1..n) - line k reaches every n-th fixture.
+- `Goto` to a cue uses only that cue's timing (the cues jumped over do not play).
+- A group stored from a selection keeps its Selection Grid (MAtricks X/Y work on it as on the grid).
 - Sequence props by command: `Priority` "LTP" / "Swap" / "High"..., `OFFWHENOVERRIDDEN` "No", `SpeedScale` Div2 / One / Mul2 (not Half / x2), `SpeedMaster` = the master's current NAME ("Speed1" silently fails after a rename), `PlaybackMaster` = master name via Lua `seq:Set("PlaybackMaster", name)`, `PreferCueAppearance` (Lua), `Wrap` (scan the property names for "WRAP").
 - Cue fade: `CueInFade` (also on `Cue "OffCue"`). `TrigType` Follow on the OffCue.
 - Release: a recipe line with a `Specials:Release` preset + MAtricks fades back to what is underneath.
@@ -143,6 +149,7 @@ Only what a probe or a build log showed. "UNTESTED" = never run on a console. Wh
 - `Store Layout N`, `Assign Macro M At Layout N` -> new element = `layout[layout:Count()]`. Props `PosX`, `PosY` (bottom edge, Y grows UP -> negative rows), `Width`, `Height`,
   `CustomTextText` / `CustomTextSize` / `CustomTextAlignmentH/V` ("Center") / `CustomTextColor`, `VisibilityObjectName`, `VisibilityBar`, `VisibilityIndicatorBar`, `VisibilityBorder`, `BorderSize`, `BorderColor` "RRGGBBFF", `Action`.
 - Sequence element `Action` "Goto" (reads back a number) -> tapping opens the Goto list; "Go+" works too. `Set Layout 104.1 Thru n Property "Action" "Goto"/"Load"`.
+- An EMPTY pool slot (e.g. a preset number that holds nothing) cannot be assigned to a layout - check it exists first.
 - Empty element (frame / title, like StartShow's "XGroup" boxes): `layout:Append()` + PosX/Y/Width/Height + `CustomTextText` + `BorderSize 1`.
 - `layout.CanvasAppearance = appearance` (black canvas). A layout in DataPool 1 shows objects of DataPool 2; element object reads "DataPool 2.9.n" (7 Sequences, 9 Macros, 11 MAtricks).
 - StartShow's user profile gives new elements its own defaults - reset them (layout_element_defaults.xml of the MA install) before a plugin builds layouts.
