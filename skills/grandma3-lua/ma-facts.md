@@ -257,3 +257,5 @@ MA3 has no telnet. Command lines go in over OSC, answers come back from a Lua pl
   Export it to xml and read it - never guess its numbers.
 - If Speed Master 3.1 was renamed, a sequence's `SpeedMaster` must be set by its current name.
 - NEVER run `startshow_import` (deletes library files).
+
+- MAtricks `PhaserTransform` = `Mirror` (Lua: `m:Set("PhaserTransform","Mirror")`) with `XWings 2` + `XGroup 1`, referenced by a recipe line, mirrors a relative phaser per wing: the two halves move opposite (verified 6 Dec 2026, Amir watched). In the programmer it is `Set UserProfile 1.1.1.1 Property PhaserTransform Mirror`. `MAtricksWings` is not a command in 2.5.1 (Object not found) - set MAtricks properties through Lua.
