@@ -47,7 +47,11 @@ Only what a probe or a build log showed. "UNTESTED" = never run on a console. Wh
 - A new DataPool comes with an empty Sequence 1 "Default".
 - `SetUserVariable "X" At Sequence n Property "SpeedScale"` stores a property in a variable.
 - Macro line `Execute` = No (`line:Set("Execute", "No")`): the line is only TYPED into the command line; the next tap on an object completes and runs it, then the macro goes on with the next line. (A plugin macro: line 1 Lua snapshot, line 2 typed `Store`, line 3 Lua finds what the tap made.)
-- `Wait` per line: `line:Set("Wait", "0.3")`. Line name: `l:Set("Name", ...)`.
+- `Wait` per line: `line:Set("Wait", "0.3")` = the wait comes AFTER that line (verified 6 Dec: line 1 ran at once, line 2 a second later). Line name: `l:Set("Name", ...)`.
+- A `Go+` on a macro that is still running (e.g. inside a Wait) is IGNORED - not restarted, not stopped (verified 6 Dec, two taps 0.15 s apart = one run).
+  A wait inside a tap's own macro therefore swallows the next tap: put a delayed step in its own small macro.
+- `;` commands in one line run in order, and a variable set by one is already read with its NEW value by the next (`SetUserVariable "A" 11 ; Set ... $A` -> 11, verified 6 Dec over OSC).
+- Two macros started from one line run side by side: `Macro A ; Macro B` with B one line and A four lines -> B finished before A's last lines (A set PREP, B copied the old PREP to LIVE).
 - A macro started from Lua `Cmd("Macro N")` runs asynchronously - wait before reading results.
 - Several commands in one line / cue command: ` ; `.
 - `Go+ Loaded` fires the FIRST loaded on top (order reversed); `Go+ DataPool N Loaded` does nothing; `Go+ Loaded` with nothing loaded = Illegal object.
@@ -98,6 +102,13 @@ Only what a probe or a build log showed. "UNTESTED" = never run on a console. Wh
 - A 2-cue sequence that flips by itself (half rig A / half rig B): both cues `TrigType` "Time", `TrigTime` = 60/BPM, the sequence's `WRAPAROUND` true,
   and Tracking off (otherwise cue 1's half keeps running in cue 2).
 - Strobes / flashes: NO phase spread across fixtures (0 -> 360 turns a strobe into a chase). Spread phase only for waves and chases.
+- Phase spread over N fixtures (verified on 6): a range of exactly 0 -> 360 is divided by N (last = 300) ; any other range by N - 1 (the last gets To exactly).
+- MAtricks `Copy a At b /Overwrite` replaces the WHOLE object: a property that is None in a clears it in b (verified 6 Dec on Speed). Copy of a MAtricks onto itself = OK, no change.
+- MAtricks `SpeedFromX` / `SpeedToX`: 60 = the speed master's own speed, 120 = twice (Amir). A speed spread drifts the fixtures apart; when the speed is even again
+  they KEEP the offset until the cue restarts or a ReSync (verified 6 Dec).
+- `ReSync Sequence n` brings a sequence back onto its speed master's beat, only that sequence (also OK on a sequence that does not play). Timing (Amir watched, 6 Dec):
+  after `SpeedScale` the ReSync works in the same line ; after a MAtricks SPEED change it must come 0.2 s later (same line / 0.1 s = nothing ; 0.2 / 0.3 s = works).
+  A new preset assigned to a running cue (form change) does not drift from the speed master.
 
 ## Presets, attributes
 - Write a value: `Attribute "<logical channel>" At Absolute Decimal24 <dmx>` (sub-function names like `Gobo2PosRotate` are refused -> logical channel). `Attribute "ColorRGB_R" At Absolute Percent n` reaches fixtures AND cells.
@@ -119,6 +130,14 @@ Only what a probe or a build log showed. "UNTESTED" = never run on a console. Wh
 - RGB-only fixtures (no dimmer channel) ignore every dimmer preset: they need a BLACK colour, colour phasers, colour bump sequences.
 - Colour of multi-instance fixtures lives in the sub-fixtures: read it with `Fixture N.*` selected, not the master.
 - `XYZ_X/Y/Z` attributes are refused when the fixture types have no XYZ ("Failed").
+- Phaser recipe in a preset (verified 6 Dec, 2.5.1.1): the preset's child of class `PhaserRecipe`, steps in `PhaserRecipeSteps` (per step `Attributes="A: Dimmer"`,
+  `RawValueAbs`, `TransX`, `WidthX`, `AccelX "P x%"`, `DecelX`). Recipe props: `PlaybackDirection` Forward / Backward / Alternate (= BOUNCE ; Lua reads 0 / 2),
+  `SpeedX` in BPM ("120" reads 2.0 Hz), MAtricks props on the recipe itself (`XGroup`, `XShuffle`, `PhaseFromX` / `PhaseToX`...).
+  - Imported from xml, `Measure`, `PlaybackAdaptiveMeasure`, `PlaybackAdaptiveWidth` are NOT taken: set them with `r:Set(...)` after the import.
+  - `r:Set("Shape", <shape handle>)` keeps the steps but resets the direction to Forward: set `PlaybackDirection` AFTER the shape.
+  - The Chase shape turns Adaptive Measure on: set `PlaybackAdaptiveMeasure "No"` BEFORE `Measure`.
+  - Shapes pool names: Sine, Linear, Ramp Up, Ramp Down, Snap, Trapeze, Chase, the "... 1/2" variants ("Ramp Up   1/2" has 3 spaces), Strobe, Circle, Wipe In/Out ...
+  - Check a recipe the way it plays: temp sequence, `Assign Preset`, `Cook Sequence n /Merge` (no pop-up), Export Sequence, compare the phaser steps per fixture.
 - MA's predefined phasers (Import > Predefined Phasers) land in a preset pool ("All 5" = pool 25 here): Dim Sinus, Strobe, Rnd Strobe, Chase,
   Circle, Eight, Tilt Sin, Pan Sin, Flyout, Rainbow, two-colour phasers ("SeaGreen Blue"...). Usable directly as recipe values.
 
@@ -212,6 +231,8 @@ Only what a probe or a build log showed. "UNTESTED" = never run on a console. Wh
 
 ## Remote control over OSC (verified 2.5.1.1 onPC)
 MA3 has no telnet. Command lines go in over OSC, answers come back from a Lua plugin.
+- Quick read-only probe with no plugin (verified 6 Dec): send `Lua "local o=io.open('C:/.../gma3_library/x.txt','w') o:write(tostring(DataPool().MAtricks[1]:Get('SpeedFromX'))) o:close()"`
+  and read the file (single quotes inside ; `Cmd(...)` inside returns "OK" / the error, no pop-up). A macro needs `Go+ DataPool 2 Macro n` from the command line.
 - Setup (the USER does it - remote-access setting). `Menu -> In & Out -> OSC`: Enable Input + Output, interface Loopback (127.0.0.1).
   Line 1: `127.0.0.1` UDP `8000`, Receive Command = Yes, everything else No. Line 2: `127.0.0.1` UDP `8001`, Send Command = Yes, everything else No.
   Never Send / Send Command on the receive line (it loops back).
