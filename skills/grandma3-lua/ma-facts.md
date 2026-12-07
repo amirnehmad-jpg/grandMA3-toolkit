@@ -272,3 +272,12 @@ MA3 has no telnet. Command lines go in over OSC, answers come back from a Lua pl
 - Executor key by Lua: `ObjectList("Page 2.201")[1]:Set("KeyPress","Toggle")`. Layout element: `CustomTextSize` takes any number, MA breaks a word wider than the cell ; `CustomTextAlignmentV "Top"` works.
 - Lua `GetVar` may return NO value: write `tostring((GetVar(...)))`.
 - `LoadShow "x" /NoSave` sent over OSC opened a save prompt on the user's screen: never switch shows remotely without asking.
+
+## Colour phasers, reading the output - verified 7 Dec 2026 (2.5.1.1)
+- READ THE OUTPUT from Lua on onPC: select fixtures, `Store Preset p.n /Output /AllForSelected /Overwrite /NoConfirm`, then `GetPresetData(preset)[GetUIChannelIndex(subfixture, GetAttributeIndex("ColorRGB_R"))][1].absolute`. No entry = nothing plays on that channel.
+- `part:Append("PhaserRecipe")` puts a phaser recipe straight into a cue (no preset); steps `r:Children()[1]:Append("PhaserRecipeStep")`, yield ~0.3 s before touching the new step's value source; `valueSource:Set("Preset", h)`, no attribute needed. Group / MAtricks are assigned as on a standard recipe line.
+- A value source has an address: `Assign Preset 4.4 At Preset p.n.1.1.<step>.1` or `... At Sequence s Cue c Part 0.<line>.1.<step>.1` (the first verified by command) swaps a step while it runs. `Copy Preset a At Preset slot /Overwrite` does it for every recipe on that slot (0.2 ms).
+- A step on a preset of `Specials:Release` fades / snaps to what is underneath and follows it. The sequence underneath needs OffWhenOverridden No, or a fully covering effect switches it off.
+- Sequence Priority High over LTP: the LTP sequence below may change, the effect stays and its Release step shows the change. A High sequence started later wins over it and gives it back.
+- `pool:Acquire()` makes an empty preset (Create returns nil). Layout `ViewPosScale` reads in %, is set as a factor (divide by 100).
+- Shared Data copy (`Assign Sequence a At Sequence b`): its WrapAround is true by default, so it stays on after a last Release cue; `seq:Set("WrapAround", false)`.
