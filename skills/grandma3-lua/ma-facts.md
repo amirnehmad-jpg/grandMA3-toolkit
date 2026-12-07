@@ -281,3 +281,6 @@ MA3 has no telnet. Command lines go in over OSC, answers come back from a Lua pl
 - Sequence Priority High over LTP: the LTP sequence below may change, the effect stays and its Release step shows the change. A High sequence started later wins over it and gives it back.
 - `pool:Acquire()` makes an empty preset (Create returns nil). Layout `ViewPosScale` reads in %, is set as a factor (divide by 100).
 - Shared Data copy (`Assign Sequence a At Sequence b`): its WrapAround is true by default, so it stays on after a last Release cue; `seq:Set("WrapAround", false)`.
+- A sequence with 60 phaser-recipe cues imports from xml in ~20 ms (`Import Sequence n /File "x.xml" /Path "dir"`); the cues must be in number order.
+- `Cue $A$B$C$D`: MA adds adjacent number variables (four verified). Preset ranges repeat no pool number: `Copy Preset 4.58 Thru 60 At Preset 4.55` (`4.58 Thru 4.60` fails).
+- Rainbow: MA's predefined one is a 3-step recipe (R, G, B). Six steps (R Y G C B M) keep every in-between colour at full level.
