@@ -284,3 +284,13 @@ MA3 has no telnet. Command lines go in over OSC, answers come back from a Lua pl
 - A sequence with 60 phaser-recipe cues imports from xml in ~20 ms (`Import Sequence n /File "x.xml" /Path "dir"`); the cues must be in number order.
 - `Cue $A$B$C$D`: MA adds adjacent number variables (four verified). Preset ranges repeat no pool number: `Copy Preset 4.58 Thru 60 At Preset 4.55` (`4.58 Thru 4.60` fails).
 - Rainbow: MA's predefined one is a 3-step recipe (R, G, B). Six steps (R Y G C B M) keep every in-between colour at full level.
+
+## Executor pages, fixture places, rate - verified 8 Dec 2026 (2.5.1.1 onPC)
+- `Move Page a At Page b` moves a whole executor page (b must not exist) ; Page 1 comes back empty by itself. Deleting / remaking a sequence empties its executors on every page.
+- Executor properties from Lua: `KeyPress` ("Toggle", "Temp", "Flash"), `Encoder` ("Master", "Temp"), `Fader`, `Height` (1 / 2 rows). Command wing: 101-110 + 201-210 buttons, faders 201-210, 301-310 + 401-410 buttons + knobs, X-keys 291-298 / 191-198.
+- A sequence's `RateMaster` takes a SPEED master's current name (like `SpeedMaster`): cues with Trig Time then run at BPM / 60 of their time.
+- `Set Sequence s Cue 1 Thru 3 Part 0.k Property "Enabled" "No"` switches recipe line k in all the cues. A range of lines (`Part 0.1 Thru 0.3`) = "Cannot Create Object": one command per line.
+- Fixture `PosX` / `RotX`...: assign numbers (`f.PosX = 1.5`, metres / degrees). `f:Set("PosX", "1.5", undo)` did nothing.
+- A layout element's `Action` reads back as a number (Go+ 3, Temp 13, Goto 16).
+- OSC in: `/Fader201` moves the executor of the CURRENT page, `/Key101` presses its key. MIDI remotes take notes / CC only (pitch bend is ignored).
+- A second onPC instance on the same PC uses its own configuration (`onpc/config2`, window title `{1}`) and opens its own last show.
