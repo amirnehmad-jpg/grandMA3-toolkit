@@ -259,3 +259,16 @@ MA3 has no telnet. Command lines go in over OSC, answers come back from a Lua pl
 - NEVER run `startshow_import` (deletes library files).
 
 - MAtricks `PhaserTransform` = `Mirror` (Lua: `m:Set("PhaserTransform","Mirror")`) with `XWings 2` + `XGroup 1`, referenced by a recipe line, mirrors a relative phaser per wing: the two halves move opposite (verified 6 Dec 2026, Amir watched). In the programmer it is `Set UserProfile 1.1.1.1 Property PhaserTransform Mirror`. `MAtricksWings` is not a command in 2.5.1 (Object not found) - set MAtricks properties through Lua.
+
+## Phasers, tags, cue commands - verified 7 Dec 2026 (2.5.1.1)
+- Phaser recipe `RawValueRel` is a % of the channel range, not degrees. For degrees give the step a size PRESET (`PhaserRecipeValueSource:Set("Preset", h)`, one step `RelativePhys`, Universal). A running recipe follows when another preset is copied over it (`Copy Preset a At Preset b /Overwrite /NoConfirm`).
+- `PhaserTransform` values `Mirror` / `None` ; Mirror flips pan only and needs wings. FastSync = immediate restart, ReSync = gradual ; FastSync on an off sequence does not start it.
+- The `OffCue` command of a sequence runs when it goes off (Off / Toggle): `Sequence n Cue "OffCue" Part 0` (Lua children: 1 OffCue, 2 CueZero, 3 first cue).
+- A cue command's `/NoConfirm` reads back as `/NoConfirmation`.
+- `If Tag $VAR` and `Assign Tag $VAR At ...` work unquoted ; `If Tag "$VAR"` does not.
+- `Copy MAtricks a At MAtricks b /Overwrite` also copies the TAGS: b loses its own (an untagged source wipes them). Put the tag back after the copy.
+- `Goto Sequence n Cue $a$b` adds the two values. `Set Sequence n Property "SpeedScale" $VAR` works (Div4 Div2 One Mul2). Go+ / Go- past the end of a no-wrap sequence = Failed, harmless.
+- Copying a preset counts up a trailing number in its name (`Pan 40` -> `Pan 41`) ; text after the number (`40 deg`) gets `#2` instead.
+- Executor key by Lua: `ObjectList("Page 2.201")[1]:Set("KeyPress","Toggle")`. Layout element: `CustomTextSize` takes any number, MA breaks a word wider than the cell ; `CustomTextAlignmentV "Top"` works.
+- Lua `GetVar` may return NO value: write `tostring((GetVar(...)))`.
+- `LoadShow "x" /NoSave` sent over OSC opened a save prompt on the user's screen: never switch shows remotely without asking.
