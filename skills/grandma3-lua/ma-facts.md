@@ -130,6 +130,14 @@ Only what a probe or a build log showed. "UNTESTED" = never run on a console. Wh
 - RGB-only fixtures (no dimmer channel) ignore every dimmer preset: they need a BLACK colour, colour phasers, colour bump sequences.
 - Colour of multi-instance fixtures lives in the sub-fixtures: read it with `Fixture N.*` selected, not the master.
 - `XYZ_X/Y/Z` attributes are refused when the fixture types have no XYZ ("Failed").
+- XYZ vs PanTilt (verified 13 Dec 2026, 2.5.1.1): with XYZ on in a mode (DMX mode prop `XYZ = true`; the PanTilt encoder page then shows a 3rd
+  encoder, `PanTiltDistance`), a position preset stored from XYZ values holds ONLY the XYZ virtual channels (XYZ_X/Y/Z/Flip/MArker), no Pan/Tilt.
+  Pan/Tilt in the programmer then beats a playback's XYZ: an XYZ pick from a sequence did not move fixtures after a tilt encoder move;
+  the same pick as PanTilt did. Convert a preset in place: `ClearAll`, `SelFix Preset p.n` (selects the preset's fixtures),
+  `At Preset p.n`, `On FeatureGroup "Position"."PanTilt"` (MA converts: Pan, Tilt, PanTiltDistance active, XYZ gone),
+  `Store Preset p.n /Overwrite /Selective /NoConfirm` (name kept ; cues that reference it follow).
+- What a preset holds: `GetPresetData(h, false, true)` = table keyed by UI channel index ; `GetUIChannel(i)` gives `attr_index` (0-based:
+  attribute k in `Attribute k` = attr_index + 1) and `special` (XYZ virtual channels 5, Pan/Tilt 4 here).
 - Phaser recipe in a preset (verified 6 Dec, 2.5.1.1): the preset's child of class `PhaserRecipe`, steps in `PhaserRecipeSteps` (per step `Attributes="A: Dimmer"`,
   `RawValueAbs`, `TransX`, `WidthX`, `AccelX "P x%"`, `DecelX`). Recipe props: `PlaybackDirection` Forward / Backward / Alternate (= BOUNCE ; Lua reads 0 / 2),
   `SpeedX` in BPM ("120" reads 2.0 Hz), MAtricks props on the recipe itself (`XGroup`, `XShuffle`, `PhaseFromX` / `PhaseToX`...).
