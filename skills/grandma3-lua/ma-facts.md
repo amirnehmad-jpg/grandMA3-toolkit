@@ -212,6 +212,10 @@ Only what a probe or a build log showed. "UNTESTED" = never run on a console. Wh
 - MVR orientation: the 3D camera "Front" looks from -Y, so the audience must be on -Y. An already imported rig turns in place: every fixture
   `PosX=-x, PosY=-y, RotZ+=180`.
 - Tilt direction of a type depends on the GDTF and the mount rotation: check in the 3D view, then flip the sign per type in the presets.
+- 3D shadows (verified 13 Dec 2026, 2.5.1.1 onPC): Render Quality `Shadow` = Enabled is not enough. The fixture needs `SHADOWQUALITY` > None
+  and every object that should block light needs Cast Shadow: `Set Stage 1.2.n Property "CastShadow" "Yes"` (reads back true; scene objects
+  imported by MVR came in with it off, so no shadow at all until it was set). Render Quality `Multi LED Beam Mode` = Separated Beams draws a
+  beam per emitter: the FPS fell hard with JDC1 + Color Strike lit (Amir) ; Single Beam Dynamic Gobo keeps the pixel pattern as one beam.
 
 ## Timecode, sound
 - Sound: file + sidecar `<GMA3 DataVersion="2.5.1.1"><Sound FileName="x.mp3"/></GMA3>` in `gma3_library/media/sounds`,
