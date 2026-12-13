@@ -42,6 +42,9 @@ Only what a probe or a build log showed. "UNTESTED" = never run on a console. Wh
 - A macro line "Macro n" (or `Go+ DataPool d Macro n`) does NOT finish n before the caller's next line: n runs after (verified 25 Nov: a sub-macro that set variables, then a line reading them, saw the old values). Chain by calling the next step at the END of the sub-macro.
 - A variable can be the command word of a line: `$DS_CL Sequence 26 Cue 3` with DS_CL = "Goto" (LIVE) or "List" (only prints) = a conditional Goto as the FIRST line of a tap, no sub-macro (verified 25 Nov).
 - Every macro line costs time: a Goto after ~25 lines of bookkeeping (appearances, variables, MAtricks copies) came ~0.5 s late in the 3D. Put the Goto first; avoid MAtricks copies on a tap.
+- Measured again 13 Dec (onPC, a Lua `coroutine.yield(0.001)` loop looks every ~17 ms): a sub-macro started with `Go+` runs on the NEXT
+  macro tick. Line 1 `Go+` -> the sub-macro's line-1 `Goto` moved the cue after 31 ms ; line 4 `Go+` -> its line-1 `Go+ Loaded` after 64 ms.
+  So put the time-critical call on line 1 and keep it one macro deep (line 9 + 3 levels deep was ~0.2 s, felt on the console).
 - Measured (2.5.1, Lua `CurrentChild()` polled with `coroutine.yield`): a macro runs ~2 lines per frame (~32 ms). One `Goto` line per sequence = the 8th sequence 127 ms late. One line for all: `Goto Sequence 26 + 27 + 34 Cue 3` (or `Goto Cue 3 Sequence 26 + 27`) moves them in the same frame. `If Tag "T"` filters sequences too (`Assign Tag "T" At Sequence n`); keep an always-tagged park sequence (17 empty cues: `Store Sequence n Cue 1 Thru 17` with an empty programmer works).
 - Oops takes back the objects of a plugin run (one `CreateUndo`) but NOT user variables set with `SetVar` -> a plugin that remembers objects in a variable must check they still exist.
 - A new DataPool comes with an empty Sequence 1 "Default".
