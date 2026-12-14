@@ -58,6 +58,15 @@ Only what a probe or a build log showed. "UNTESTED" = never run on a console. Wh
 - A macro started from Lua `Cmd("Macro N")` runs asynchronously - wait before reading results.
 - Several commands in one line / cue command: ` ; `.
 - `Go+ Loaded` fires the FIRST loaded on top (order reversed); `Go+ DataPool N Loaded` does nothing; `Go+ Loaded` with nothing loaded = Illegal object.
+- Measured 15 Dec (onPC 2.5.1.1, OSC): `Load Sequence a Cue x ; Load Sequence b Cue y ; Go+ Loaded` in ONE command line moves nothing
+  (the Go does not see the Loads of its own line) ; the loads stay waiting, and a later `Go+ Loaded` alone moved both in the same frame (32 ms).
+- Measured 15 Dec: a macro whose line 1 assigns presets into cues (`Assign Preset ... At Sequence n Cue 2 Part 0.1`, 3 sequences, `;` joined)
+  reached them in 14 ms when called alone ;
+- Measured 15 Dec: editing a LOADED cue (`Assign Preset ... At Sequence n Cue <the loaded cue> Part 0.1`) cancels the Load - a `Go+ Loaded` after it
+  moved nothing. Load AFTER the last edit. `Go+ Loaded ; Assign Preset ... At Sequence m Cue 2 Part 0.1` in one line: the assign reached m in 15 ms
+  (look 1), the loaded sequence moved at 32 ms (look 2) - `Go+ Loaded` always showed one frame later than a direct edit.
+  With 3 `Copy MAtricks a Thru b At MAtricks c /Overwrite /NoConfirm` in the same line before the go: the same 16 / 31 ms, no freeze
+  (whether the go then uses the copied timing was not measured - it reads cue data, not fixture output). the same macro called from line ~4 of another macro (after other `Go+` macro lines): 89 ms (first run 227 ms, a 125 ms freeze).
 - Ranges: `Part 0.1 Thru 3` works, `Part 0.1 Thru 0.3` = Cannot Create Object. `Sequence a Thru b`, `a + b` work. `Master 4.41 Thru 48` works.
 - `Store DataPool N` does not change the selected DataPool. DataPool 128 is reserved.
 - `Cook` without an option opens a pop-up - never in a cue command.
