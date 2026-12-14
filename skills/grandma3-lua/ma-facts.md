@@ -61,6 +61,9 @@ Only what a probe or a build log showed. "UNTESTED" = never run on a console. Wh
 - Ranges: `Part 0.1 Thru 3` works, `Part 0.1 Thru 0.3` = Cannot Create Object. `Sequence a Thru b`, `a + b` work. `Master 4.41 Thru 48` works.
 - `Store DataPool N` does not change the selected DataPool. DataPool 128 is reserved.
 - `Cook` without an option opens a pop-up - never in a cue command.
+- Two `Go+` on the SAME sequence within ~60 ms count as one step (verified 14 Dec 2.5.1.1: cue-command "remote" sequences lost steps). A cue command runs ~1 frame after its cue (~65 ms vs ~30 ms for a direct press).
+- A macro with `Wait "Go"` lines on an executor with Double Go: press and release each advance one step - a fast, reliable press/release macro (verified 14 Dec by hand).
+- Variables inside an object number after a dot work: `Assign Preset 4.$S1 At ...` takes the preset number from the variable (verified 14 Dec: the cue's recipe named the right presets).
 
 ## Store / Copy with a tap
 - Typed `Store` + tap: empty pool slot -> new sequence ; empty executor -> new sequence AND assigned to it ; existing sequence with several cues -> new cue at the end ;
@@ -73,6 +76,8 @@ Only what a probe or a build log showed. "UNTESTED" = never run on a console. Wh
 - Copying a preset inside one DataPool while the original exists: copy gets "#2", relabel only after the original is deleted.
 
 ## Sequences, cues, recipes
+- Bump with Double Go that sticks on Cue 1 after a fast double press: OffCue `TrigType ""` (= No Trigger, `Set Sequence n Cue "OffCue" Property "TrigType" ""`) + `WrapAround` true (verified 14 Dec). Wrap Around is turned off by MA when the OffCue has a trigger.
+- Sequence properties by xml name: `AutoStop`, `AutoStart`, `UseExecutorTime`, `MasterGoMode`, `WrapAround`, `RestartMode` ("Current Cue"). `h:Get("AutoStop")` read back nil while the console showed it off.
 - Cue `.no` = cue * 1000 (cue 2 -> 2000). CueZero has no 0, the OffCue is the child named "OffCue".
 - Cue command = property `Command` on the cue's Part 0 (`ObjectList("Sequence S Cue C Part 0")[1]:Set("Command", c)`), several with ` ; `. Runs on Goto; the OffCue's runs on Off.
   A Goto on a picker from another cue command runs that picker's cue command.
@@ -189,6 +194,9 @@ Only what a probe or a build log showed. "UNTESTED" = never run on a console. Wh
 - `Store Layout N`, `Assign Macro M At Layout N` -> new element = `layout[layout:Count()]`. Props `PosX`, `PosY` (bottom edge, Y grows UP -> negative rows), `Width`, `Height`,
   `CustomTextText` / `CustomTextSize` / `CustomTextAlignmentH/V` ("Center") / `CustomTextColor`, `VisibilityObjectName`, `VisibilityBar`, `VisibilityIndicatorBar`, `VisibilityBorder`, `BorderSize`, `BorderColor` "RRGGBBFF", `Action`.
 - Sequence element `Action` "Goto" (reads back a number) -> tapping opens the Goto list; "Go+" works too. `Set Layout 104.1 Thru n Property "Action" "Goto"/"Load"`.
+- Preset element `Action` "None" as TEXT does not take (stays `<Object: PoolDefault>`, no error - a `pcall` hides it): set the NUMBER 0 (reads back None). Verified 14 Dec 2.5.1.1.
+- Two elements at the same place: the later one is normally drawn on top, but MA sometimes drew a PRESET over the macro placed after it, and the press went to the preset (seen 14 Dec, one button, cause unknown). Do not stack a pressable macro exactly over a preset element.
+- A preset element shows its indicator bar (fixtures running it) only from ~40 px height (Amir 14 Dec: 10-30 px show nothing).
 - An EMPTY pool slot (e.g. a preset number that holds nothing) cannot be assigned to a layout - check it exists first.
 - Empty element (frame / title, like StartShow's "XGroup" boxes): `layout:Append()` + PosX/Y/Width/Height + `CustomTextText` + `BorderSize 1`.
 - `layout.CanvasAppearance = appearance` (black canvas). A layout in DataPool 1 shows objects of DataPool 2; element object reads "DataPool 2.9.n" (7 Sequences, 9 Macros, 11 MAtricks).
@@ -250,6 +258,8 @@ Only what a probe or a build log showed. "UNTESTED" = never run on a console. Wh
 - The canvas maps onto the SELECTION GRID of the selection (no layout, no bitmap fixture as in MA2). Apply: `Group n` then `At Bitmap m`.
 
 ## Remote control over OSC (verified 2.5.1.1 onPC)
+- OSC commands run as the OSC user (here Guest: a macro's USER reads Guest). Deduction: per-user state such as the SELECTED pool object is that user's, not the operator's (`Select Preset 2.1` over OSC changed nothing on Admin's screen, 14 Dec).
+- `GetDMXValue` / `GetDMXUniverse` return nil on onPC 2.5.1.1 (no DMX read-back from Lua).
 MA3 has no telnet. Command lines go in over OSC, answers come back from a Lua plugin.
 - Quick read-only probe with no plugin (verified 6 Dec): send `Lua "local o=io.open('C:/.../gma3_library/x.txt','w') o:write(tostring(DataPool().MAtricks[1]:Get('SpeedFromX'))) o:close()"`
   and read the file (single quotes inside ; `Cmd(...)` inside returns "OK" / the error, no pop-up). A macro needs `Go+ DataPool 2 Macro n` from the command line.
