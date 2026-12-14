@@ -58,6 +58,8 @@ Only what a probe or a build log showed. "UNTESTED" = never run on a console. Wh
 - A macro started from Lua `Cmd("Macro N")` runs asynchronously - wait before reading results.
 - Several commands in one line / cue command: ` ; `.
 - `Go+ Loaded` fires the FIRST loaded on top (order reversed); `Go+ DataPool N Loaded` does nothing; `Go+ Loaded` with nothing loaded = Illegal object.
+- Measured 15 Dec (onPC 2.5.1.1, OSC): `Load` works on a sequence that is OFF - `Off Sequence n`, `Load Sequence n Cue 4`, then `Go+ Loaded`
+  started it on cue 4 (34 ms). (An older BuskDFX note said a Load counts only on a running sequence - wrong.)
 - Measured 15 Dec (onPC 2.5.1.1, OSC): `Load Sequence a Cue x ; Load Sequence b Cue y ; Go+ Loaded` in ONE command line moves nothing
   (the Go does not see the Loads of its own line) ; the loads stay waiting, and a later `Go+ Loaded` alone moved both in the same frame (32 ms).
 - Measured 15 Dec: a macro whose line 1 assigns presets into cues (`Assign Preset ... At Sequence n Cue 2 Part 0.1`, 3 sequences, `;` joined)
