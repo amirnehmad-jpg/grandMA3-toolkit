@@ -58,6 +58,9 @@ Only what a probe or a build log showed. "UNTESTED" = never run on a console. Wh
 - A macro started from Lua `Cmd("Macro N")` runs asynchronously - wait before reading results.
 - Several commands in one line / cue command: ` ; `.
 - `Go+ Loaded` fires the FIRST loaded on top (order reversed); `Go+ DataPool N Loaded` does nothing; `Go+ Loaded` with nothing loaded = Illegal object.
+- Verified 15 Dec (onPC 2.5.1.1, fixture sheet Output): Dimmer Absolute 100 from one sequence + a Relative -30 preset from another
+  sequence = 70 (relative adds onto the absolute layer). Two RELATIVE values from two sequences on the same fixture do NOT add:
+  the last one wins (LTP) - -30 then -50 gave 50, not 20. So a relative strobe over a relative dimmer FX replaces the FX.
 - Verified 15 Dec (onPC 2.5.1.1): an executor whose `EncoderRight` / `EncoderLeft` = "Load" loads a cue by turning the encoder ; a global
   `Go+ Loaded` (from a macro / OSC) then moved that sequence to the loaded cue in 31 ms - executor loads and macro loads go in the same frame.
 - Measured 15 Dec (onPC 2.5.1.1, OSC): `Load` works on a sequence that is OFF - `Off Sequence n`, `Load Sequence n Cue 4`, then `Go+ Loaded`
