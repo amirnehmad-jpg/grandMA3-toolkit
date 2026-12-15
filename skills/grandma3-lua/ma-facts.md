@@ -58,6 +58,8 @@ Only what a probe or a build log showed. "UNTESTED" = never run on a console. Wh
 - A macro started from Lua `Cmd("Macro N")` runs asynchronously - wait before reading results.
 - Several commands in one line / cue command: ` ; `.
 - `Go+ Loaded` fires the FIRST loaded on top (order reversed); `Go+ DataPool N Loaded` does nothing; `Go+ Loaded` with nothing loaded = Illegal object.
+- Hardware (Amir, 15 Dec, seen on the console and in the onPC Xkeys window): the upper Xkey row 291-298 HAS encoders (key + knob,
+  like rows 300 / 400) ; the lower row 191-198 is keys only. The manual's Executor Elements page does not say so - do not deny it.
 - Verified 15 Dec (onPC 2.5.1.1, fixture sheet Output): Dimmer Absolute 100 from one sequence + a Relative -30 preset from another
   sequence = 70 (relative adds onto the absolute layer). Two RELATIVE values from two sequences on the same fixture do NOT add:
   the last one wins (LTP) - -30 then -50 gave 50, not 20. So a relative strobe over a relative dimmer FX replaces the FX.
