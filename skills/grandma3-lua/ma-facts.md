@@ -344,3 +344,17 @@ MA3 has no telnet. Command lines go in over OSC, answers come back from a Lua pl
 - A layout element's `Action` reads back as a number (Go+ 3, Temp 13, Goto 16).
 - OSC in: `/Fader201` moves the executor of the CURRENT page, `/Key101` presses its key. MIDI remotes take notes / CC only (pitch bend is ignored).
 - A second onPC instance on the same PC uses its own configuration (`onpc/config2`, window title `{1}`) and opens its own last show.
+
+## Relative dimmer FX, bumps, recipe switching - measured 16 Dec 2026 (2.5.1.1 onPC, output read back)
+- An absolute bump (even Priority High) does NOT mask a relative phaser of another sequence: bump 100 + relative wave 0..-100 = 0..100. `AutoStomp "Yes"` on the bump sequence = solid 100, the phaser comes back after it.
+- Negative relative dimmer never lights a fixture whose base is 0, but clips when its size is above the base. An absolute phaser on a Temp fader does light it.
+- Temp faders of two relative sequences on one fixture crossfade (the later one takes over), they do not add.
+- Group master (Positive or Scaling, one group) multiplies: base 40 x master 60 = 24. It scales a relative FX proportionally, and it also limits bumps (Super / Swap / HTP too). A second group in Additive mode did not get past it.
+- A Playback Master scales the size of a relative phaser ; the same master on base + FX sequence = a proportional effect.
+- Recipe `Enabled` / preset / XGroup changes on a running sequence keep the phase (within ~3 deg). `Property "Enabled" "Toggle"` = Illegal value.
+- Changing a group's content (`Store Group n /Overwrite`) moves running recipes to the new fixtures by itself, no Cook.
+- The same 11 commands: one macro line with ` ; ` = ~18 ms, 11 macro lines = ~200 ms. One `Go+ Macro` level adds ~16 ms.
+- A button macro that another macro rewrites loses a press when two are pressed in the same tick (30 ms apart is fine). State sequences (Cue 1 command = on, OffCue command = off, `Toggle`) do not ; ~50 ms.
+- Output read-back through `Store Preset .. /Output` disturbs the programmer: only playback values can be tested this way.
+- `LoadShow "x"` over OSC right after a `SaveShow` (nothing unsaved) loads without a prompt ; with unsaved changes `/Save` did not load.
+- Toggle and Load (RestartMode "Current Cue", commands over OSC): `Toggle` with nothing loaded = off, again = on, same cue. `Load Sequence n Cue x` then `Toggle` = goes to cue x, both when the sequence runs (it does not go off) and when it is off. So Toggle key + Load encoder = show / hide + pick on one executor.
