@@ -60,6 +60,7 @@ Only what a probe or a build log showed. "UNTESTED" = never run on a console. Wh
 - `Go+ Loaded` fires the FIRST loaded on top (order reversed); `Go+ DataPool N Loaded` does nothing; `Go+ Loaded` with nothing loaded = Illegal object.
 - Verified 15 Dec (Amir, onPC 2.5.1.1): Goto pressed twice = Load ; then an executor key opens the Load pop-up (pick the cue) -
   the way to Load on keys without a knob (e.g. Xkeys 191-198).
+  Goto pressed ONCE, executor key, pick the cue = it goes out at once (verified on the console 16 Dec, onPC 2.5.1.1).
 - Hardware (Amir, 15 Dec, seen on the console and in the onPC Xkeys window): the upper Xkey row 291-298 HAS encoders (key + knob,
   like rows 300 / 400) ; the lower row 191-198 is keys only. The manual's Executor Elements page does not say so - do not deny it.
 - Verified 15 Dec (onPC 2.5.1.1, fixture sheet Output): Dimmer Absolute 100 from one sequence + a Relative -30 preset from another
