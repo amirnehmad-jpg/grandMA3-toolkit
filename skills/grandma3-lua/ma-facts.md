@@ -58,6 +58,8 @@ Only what a probe or a build log showed. "UNTESTED" = never run on a console. Wh
 - A macro started from Lua `Cmd("Macro N")` runs asynchronously - wait before reading results.
 - Several commands in one line / cue command: ` ; `.
 - `Go+ Loaded` fires the FIRST loaded on top (order reversed); `Go+ DataPool N Loaded` does nothing; `Go+ Loaded` with nothing loaded = Illegal object.
+- Verified 17 Dec (onPC 2.5.1.1): a sequence's `LOADEDCUE` property (read from Lua) = the loaded cue or nil. A show that was closed and opened again comes back with NOTHING loaded.
+- Measured 17 Dec: `Load` on macro line 1 and `Go+ Loaded` on line 2 is not reliable (both lines can run in one frame, the go then misses the load) ; `Wait` 0.04 on line 1 worked 3 of 3, 0.01 / 0.02 did not.
 - Verified 15 Dec (Amir, onPC 2.5.1.1): Goto pressed twice = Load ; then an executor key opens the Load pop-up (pick the cue) -
   the way to Load on keys without a knob (e.g. Xkeys 191-198).
   Goto pressed ONCE, executor key, pick the cue = it goes out at once (verified on the console 16 Dec, onPC 2.5.1.1).
