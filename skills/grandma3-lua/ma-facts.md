@@ -361,3 +361,5 @@ MA3 has no telnet. Command lines go in over OSC, answers come back from a Lua pl
 - Output read-back through `Store Preset .. /Output` disturbs the programmer: only playback values can be tested this way.
 - `LoadShow "x"` over OSC right after a `SaveShow` (nothing unsaved) loads without a prompt ; with unsaved changes `/Save` did not load.
 - Toggle and Load (RestartMode "Current Cue", commands over OSC): `Toggle` with nothing loaded = off, again = on, same cue. `Load Sequence n Cue x` then `Toggle` = goes to cue x, both when the sequence runs (it does not go off) and when it is off. So Toggle key + Load encoder = show / hide + pick on one executor.
+- A cue name loses `^` (`Label ... Cue 3 "Tilt ^"` reads back `Tilt `): use another sign.
+- Put a picker sequence on a cue WITHOUT running its command: blank the cue Command (Lua `Set`), `Goto` the cue, wait ~0.15 s (`coroutine.yield`), put the command back (verified 2.5.1, 112 lists, nothing ran).
