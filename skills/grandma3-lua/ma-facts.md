@@ -385,3 +385,6 @@ MA3 has no telnet. Command lines go in over OSC, answers come back from a Lua pl
 - `DoubleSpeed`, `HalfSpeed`, `FastSync`, `ReSync` + `Master 3.n` work as commands ; setting them as a remote's `Key` by Lua `Set` read back nil.
 - Replace a plugin inside a show: `Delete Plugin n /NoConfirm`, then `Import Plugin Library "file.xml" At Plugin n`.
 - APC40 mkII in its power-up mode (logged): small keys above the faders 48 record arm, 49 S, 50 number = latching ; 66 A|B = three states (note on 1, note on 2, note off).
+- APC40 mkII pad colours without a mode change: in the power-up mode `SendMIDI "Note" 1/<pad> <palette 0-127>` lights the RGB pads (checked by eye). The device paints a pad itself on press (green) and release (off), so the colour must be sent again. `SendMIDI` has Note / Control / Program only, no sysex.
+- State colours: a 2-cue sequence (TrigType Time 0.1, WrapAround) with `Lua "..."` as the cue command (900 characters were stored whole ; use single quotes inside, `string.char(34)` for a double quote), reading `HasActivePlayback()` of ~40 sequences and sending `SendMIDI`: pad follows within 100 ms, no added key delay, frame gap stays 19 ms.
+- Windows 11 with the new MIDI service lets a second program open a MIDI port MA already uses. On Windows 10 the class driver normally allows one program per port (from a driver vendor's page, not tested).
