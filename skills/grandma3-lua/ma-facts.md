@@ -363,3 +363,25 @@ MA3 has no telnet. Command lines go in over OSC, answers come back from a Lua pl
 - Toggle and Load (RestartMode "Current Cue", commands over OSC): `Toggle` with nothing loaded = off, again = on, same cue. `Load Sequence n Cue x` then `Toggle` = goes to cue x, both when the sequence runs (it does not go off) and when it is off. So Toggle key + Load encoder = show / hide + pick on one executor.
 - A cue name loses `^` (`Label ... Cue 3 "Tilt ^"` reads back `Tilt `): use another sign.
 - Put a picker sequence on a cue WITHOUT running its command: blank the cue Command (Lua `Set`), `Goto` the cue, wait ~0.15 s (`coroutine.yield`), put the command back (verified 2.5.1, 112 lists, nothing ran).
+
+## Relative dimmer strobe in recipes - measured 18 Dec 2026 (2.5.1.1 onPC)
+- Two recipe lines on the same dimmer in one cue part: a RELATIVE phaser line AFTER an absolute line wipes the absolute (dark). The relative line BEFORE the absolute one: both are cooked (100 + 0/-100) and it strobes. Holds with many groups in one cue and with live line edits.
+- The other way: cue property `AllowDuplicates` "Yes" + the relative line in Part 1 works too, but only after a new Go (a live edit did not show).
+- Phaser recipe `SpeedX` is set in BPM and reads back in Hz ("1200" -> 20.0) ; 1200 BPM is accepted. Measure 2 = 2 beats per loop, so flashes per second = BPM / 120.
+- Reading the output: `Store Preset .. /Output /Selective` + export gives one value per fixture. Without `/Selective` it is one universal value. A value of 0 is left out of the file.
+
+## Master + instance dimmers (Air 5 Fan: 501 + 501.1-5, each with its own Dimmer) - measured 18 Dec 2026 (2.5.1.1 onPC)
+- A dimmer value on the masters' group (SelectionMode Normal) reaches the instance dimmers too. A value on instances only leaves the master where it is.
+- FX inside the fixture with the master open: recipe line 1 = the phaser on the instances' group, line 2 (after it) = the masters at 100 with the line property `SelectionMode` "Strict" -> master 100, instances keep the FX.
+- `Assign Group $A$B At ...` adds the two number variables (900 + 98 = Group 998), as with presets.
+- A group with a grid by command: `Grid x/y/0`, `Fixture 501.1`, ... then `Store Group n`.
+- A new sequence has `OffWhenOverridden` Yes: another sequence that takes all its values switches it off for good (a bump by On / Goto ; Temp and Flash did not).
+
+## MIDI remotes by command, speed master commands - measured 18 Dec 2026 (2.5.1.1 onPC)
+- `Store Remote 2.n`, `Assign <object> At Remote 2.n`, then properties `MIDIChannel`, `MIDIIndex` (= note / CC number), `MIDIType` ("Note" / "Control"), `Key`, `Fader`. One key function per remote, no separate release.
+- `Key` "Temp" on a sequence = on at note on, off at note off. A helper sequence whose cue command = the press and OffCue command = the release gives two actions on one key (about 35 ms slower than the target itself: 50 vs 17 ms).
+- A controller key that latches (note on / note off on alternate presses): the same command in the cue and in the OffCue makes every press count. A second note on without a note off in between is ignored.
+- `Temp` off does not go through a later "release" cue: a fade that lives in that cue is skipped.
+- `DoubleSpeed`, `HalfSpeed`, `FastSync`, `ReSync` + `Master 3.n` work as commands ; setting them as a remote's `Key` by Lua `Set` read back nil.
+- Replace a plugin inside a show: `Delete Plugin n /NoConfirm`, then `Import Plugin Library "file.xml" At Plugin n`.
+- APC40 mkII in its power-up mode (logged): small keys above the faders 48 record arm, 49 S, 50 number = latching ; 66 A|B = three states (note on 1, note on 2, note off).
