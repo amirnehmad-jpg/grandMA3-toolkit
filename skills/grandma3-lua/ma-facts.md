@@ -345,6 +345,8 @@ MA3 has no telnet. Command lines go in over OSC, answers come back from a Lua pl
 - `Set Sequence s Cue 1 Thru 3 Part 0.k Property "Enabled" "No"` switches recipe line k in all the cues. A range of lines (`Part 0.1 Thru 0.3`) = "Cannot Create Object": one command per line.
 - Fixture `PosX` / `RotX`...: assign numbers (`f.PosX = 1.5`, metres / degrees). `f:Set("PosX", "1.5", undo)` did nothing.
 - A layout element's `Action` reads back as a number (Go+ 3, Temp 13, Goto 16).
+- Deleting a sequence also removes its elements from EVERY layout ; storing the same number again does not bring them back: place them again (19 Dec 2026).
+- A sequence that is off has no current cue: with `PreferCueAppearance` its layout button shows MA's striped default picture.
 - OSC in: `/Fader201` moves the executor of the CURRENT page, `/Key101` presses its key. MIDI remotes take notes / CC only (pitch bend is ignored).
 - A second onPC instance on the same PC uses its own configuration (`onpc/config2`, window title `{1}`) and opens its own last show.
 
