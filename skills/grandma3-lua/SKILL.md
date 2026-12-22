@@ -19,6 +19,7 @@ Versions: onPC 2.5.0.3 and 2.5.1.x (dates are 2026). "UNTESTED" = never run on a
 | `facts/executors-midi.md` | masters, executors, pages, command wing numbers, MIDI remotes, APC40 mkII pads and colours |
 | `facts/timecode-media.md` | timecode, sound, video, bitmaps, lyric timing |
 | `facts/osc.md` | sending commands and getting answers over OSC, set-up, limits |
+| `facts/aiming-camera.md` | aiming moving heads by calculation + webcam photos (worked on MA2, not yet tried on MA3) |
 
 Adding a fact: only after it was seen on a console, in the one file it belongs to, with date and version. No personal or gig data here (public repo).
 
