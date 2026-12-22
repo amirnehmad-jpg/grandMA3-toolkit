@@ -1,0 +1,27 @@
+# grandMA3 facts: masters, executors, pages, MIDI
+
+## Masters, executors, pages
+- `ShowData().Masters`: Selected, Grand, Speed (Master 3.n), Playback (Master 4.n), Timing. Playback Masters 41-48 = the group faders; a sequence takes one via `seq:Set("PlaybackMaster", <name>)` (a handle is ignored).
+  `Assign Appearance n At Master 4.41` works (screen colour; hardware LED untested). `Learn Master 3.1` = tap tempo, `Master 3.1 At BPM 120`.
+- Group masters: Positive / Negative / Scaling / Additive (good as limiters ; a Playback Master scales only its sequences).
+- Page children: `page:Children()` (sparse; `page[i]` gives nil). Executor references in page xml are by NAME.
+- A MIDI remote cannot take an executor (Cannot Create Object), only objects.
+- Executor buttons have press and release functions.
+- Executor configuration: `Assign Configuration n At Page 1.101` works ; read back with `ObjectList("Page 1.101")[1]:Get("Config")` (or "ExecutorConfiguration") - `Configuration` / `ExecConfig` read nil.
+  A sequence of ANOTHER DataPool goes on an executor with `Assign DataPool 6 Sequence 2 At Page 1.101` (the executor shows `6.7.2`).
+- Executor key by Lua: `ObjectList("Page 2.201")[1]:Set("KeyPress","Toggle")`. Layout element: `CustomTextSize` takes any number, MA breaks a word wider than the cell ; `CustomTextAlignmentV "Top"` works.
+- `Move Page a At Page b` moves a whole executor page (b must not exist) ; Page 1 comes back empty by itself. Deleting / remaking a sequence empties its executors on every page.
+- Executor properties from Lua: `KeyPress` ("Toggle", "Temp", "Flash"), `Encoder` ("Master", "Temp"), `Fader`, `Height` (1 / 2 rows). Command wing: 101-110 + 201-210 buttons, faders 201-210, 301-310 + 401-410 buttons + knobs, X-keys 291-298 / 191-198.
+- OSC in: `/Fader201` moves the executor of the CURRENT page, `/Key101` presses its key. MIDI remotes take notes / CC only (pitch bend is ignored).
+- A second onPC instance on the same PC uses its own configuration (`onpc/config2`, window title `{1}`) and opens its own last show.
+
+## MIDI remotes by command, speed master commands (measured 18 Dec 2026, 2.5.1.1)
+- `Store Remote 2.n`, `Assign <object> At Remote 2.n`, then properties `MIDIChannel`, `MIDIIndex` (= note / CC number), `MIDIType` ("Note" / "Control"), `Key`, `Fader`. One key function per remote, no separate release.
+- `Key` "Temp" on a sequence = on at note on, off at note off. A helper sequence whose cue command = the press and OffCue command = the release gives two actions on one key (about 35 ms slower than the target itself: 50 vs 17 ms).
+- A controller key that latches (note on / note off on alternate presses): the same command in the cue and in the OffCue makes every press count. A second note on without a note off in between is ignored.
+- `Temp` off does not go through a later "release" cue: a fade that lives in that cue is skipped.
+- `DoubleSpeed`, `HalfSpeed`, `FastSync`, `ReSync` + `Master 3.n` work as commands ; setting them as a remote's `Key` by Lua `Set` read back nil.
+- APC40 mkII in its power-up mode (logged): small keys above the faders 48 record arm, 49 S, 50 number = latching ; 66 A|B = three states (note on 1, note on 2, note off).
+- APC40 mkII pad colours without a mode change: in the power-up mode `SendMIDI "Note" 1/<pad> <palette 0-127>` lights the RGB pads (checked by eye). The device paints a pad itself on press (green) and release (off), so the colour must be sent again. `SendMIDI` has Note / Control / Program only, no sysex.
+- State colours: a 2-cue sequence (TrigType Time 0.1, WrapAround) with `Lua "..."` as the cue command (900 characters were stored whole ; use single quotes inside, `string.char(34)` for a double quote), reading `HasActivePlayback()` of ~40 sequences and sending `SendMIDI`: pad follows within 100 ms, no added key delay, frame gap stays 19 ms.
+- Windows 11 with the new MIDI service lets a second program open a MIDI port MA already uses. On Windows 10 the class driver normally allows one program per port (from a driver vendor's page, not tested).

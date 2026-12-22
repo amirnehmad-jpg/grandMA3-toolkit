@@ -5,7 +5,22 @@ description: Writing, fixing or reviewing grandMA3 Lua plugins and macros (onPC 
 
 # grandMA3 Lua - how to work
 
-Read `ma-facts.md` (next to this file) for the facts that were VERIFIED on a console. Everything else: probe, do not guess.
+Facts that were VERIFIED on a console are in `facts/`, one file per topic. Read only the file(s) the task needs. Not there = probe it, do not guess.
+Versions: onPC 2.5.0.3 and 2.5.1.x (dates are 2026). "UNTESTED" = never run on a console. On another version, re-check before relying on a fact.
+
+| File | Read it for |
+|---|---|
+| `facts/lua.md` | plugin skeleton, `Cmd`, windows, selection, programmer read, objects, user variables from Lua, embedding modules in the show |
+| `facts/commands.md` | command line and macro behaviour, macro timing, variables, tags, Load / Goto / `Go+ Loaded`, Store / Copy with a tap |
+| `facts/sequences.md` | cues, recipes, MAtricks, priority, bumps, relative dimmer FX, ReSync, master + instance dimmers |
+| `facts/presets.md` | storing and copying presets, attributes, phasers and phaser recipes, colour FX, filters, reading the output from Lua |
+| `facts/fixtures.md` | fixture type tree, channel sets, gobo pictures, patch, MVR, 3D orientation and shadows |
+| `facts/layouts.md` | images, appearances, symbols, layout elements, views, export, MA's StartShow |
+| `facts/executors-midi.md` | masters, executors, pages, command wing numbers, MIDI remotes, APC40 mkII pads and colours |
+| `facts/timecode-media.md` | timecode, sound, video, bitmaps, lyric timing |
+| `facts/osc.md` | sending commands and getting answers over OSC, set-up, limits |
+
+Adding a fact: only after it was seen on a console, in the one file it belongs to, with date and version. No personal or gig data here (public repo).
 
 ## Rules that save hours
 1. **Probe first.** Unknown MA behaviour = a small read-only plugin that logs what it finds (properties, children, read-backs) to a text file in `gma3_library`. Never present an untested command as known.

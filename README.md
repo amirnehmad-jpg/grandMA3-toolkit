@@ -8,7 +8,7 @@ Free grandMA3 Lua plugins, plus a Claude Code skill with grandMA3 Lua knowledge.
 |---|---|
 | `InstanceForge/` | **InstanceForge 4.7**: makes groups for multi-instance fixtures automatically (one group per instance type: heads, rings, zones, pixels...). |
 | `GridForge/` | **GridForge 1.0**: selection grid tools (Matrix, Diagonal, Ring, Mirror, Copy, Sync, GridStore, Reset). |
-| `skills/grandma3-lua/` | A **Claude Code skill**: verified grandMA3 Lua and command facts, for anyone who writes MA3 plugins with Claude. |
+| `skills/grandma3-lua/` | A **Claude Code skill**: verified grandMA3 Lua and command facts, split by topic, for anyone who writes MA3 plugins with Claude. |
 
 Tested on grandMA3 onPC 2.5.0.3 and 2.5.1.x (2.5.1 runs Lua 5.5; both plugins load there).
 

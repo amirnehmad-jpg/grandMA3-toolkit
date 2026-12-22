@@ -1,0 +1,32 @@
+# grandMA3 facts: fixture types, gobo pictures, patch, MVR, 3D
+
+## Fixture types, channel sets, gobo pictures
+- Type of a fixture: `GetSubfixture(idx):Get("FixtureType")` (handle; name matching is unsafe - two types can share a name), mode `tonumber(h:Get("Mode"):match("^(%d+)"))`.
+  Types: `Patch().FixtureTypes`.
+- Tree: FixtureType -> child "DMXModes" -> mode[modeIdx] -> [1] = DMX channels -> DMXChannel -> LogicalChannel (name = attribute family, e.g. "Gobo1") -> ChannelFunction
+  (`Attribute`, `DMXFrom`/`DMXTo` 24 bit, `PhysicalFrom/To`, `ModeMaster`/`ModeFrom`/`ModeTo`, `Wheel`) -> ChannelSet (`name`, `DMXFrom`, `DMXTo`).
+- A rotating gobo's channel set name ends with "<>". Restricted function = ModeMaster set and not full range.
+- Gobo picture: the channel function's `Wheel` -> slot (match the set name: exact, loose, prefix, same index, number "Gobo 3" -> "G03 (Cross)") -> slot `MediaFileName`
+  -> image in `ShowData().MediaPools.Gobos` whose name contains the file's base name; else `slot:Get("Image")`. Put it on an appearance: `ap.Image = imgHandle`.
+  MegaPointe: sets "Gobo 1..10" vs slots "G01 (MultiDots)..."; rotating sets "Gobo N - Rotation".
+- Not every strobe is on `Shutter1`: blinders in RGB modes (SOL I Blinder 4ch, 2-lite 1ch) have only Dimmer (+ RGB) ; JDC 1 strobes with logical channels
+  `StrobeRate` / `StrobeDuration` / `StrobeModeStrobe` per module (Beam / Plate). Read the logical channels before assuming.
+- Masters / sub-fixtures: values to a master reach sub-fixtures in Normal mode. Selecting a module's IF group keeps the value on that module. `Down` goes one level.
+- Group handle `:Count()` = 0 - count by selecting. `Grid x/y/0` + `Fixture a Fixture b` stores positions; `Fixture N.` = parent + descendants.
+
+## Patch, fixture types, MVR
+- Import a library fixture type: `ChangeDestination Root`, `ChangeDestination "ShowData"`, `ChangeDestination "Patch"`, `ChangeDestination "FixtureTypes"`,
+  `Import Library "<file from gma3_library/fixturetypes or the MA library>"`, `ChangeDestination Root`. (`Import FixtureType Library ..` fails.)
+- Patch from Lua: `Patch()` (= LivePatch; `ShowData().Patch.Stages` is nil). Fixtures `Patch().Stages[1]` child "Fixtures".
+  Settable: `PosX/PosY/PosZ`, `RotX/RotY/RotZ`, `FID`, `Patch`, `Mode`, `Layer`. NOT possible: creating fixtures (`Fixtures:Append()` returns nil)
+  and changing the type (`Set FixtureType` is silently ignored).
+- New rigs therefore come in by MVR (Partial Show Read): real GDTFs in the zip, `GDTFMode` = the mode name, `<Addresses><Address break="0">abs</Address>`
+  after `UnitNumber` -> fixtures arrive typed, moded and patched.
+- MVR orientation: the 3D camera "Front" looks from -Y, so the audience must be on -Y. An already imported rig turns in place: every fixture
+  `PosX=-x, PosY=-y, RotZ+=180`.
+- Tilt direction of a type depends on the GDTF and the mount rotation: check in the 3D view, then flip the sign per type in the presets.
+- 3D shadows (verified 13 Dec 2026, 2.5.1.1 onPC): Render Quality `Shadow` = Enabled is not enough. The fixture needs `SHADOWQUALITY` > None
+  and every object that should block light needs Cast Shadow: `Set Stage 1.2.n Property "CastShadow" "Yes"` (reads back true; scene objects
+  imported by MVR came in with it off, so no shadow at all until it was set). Render Quality `Multi LED Beam Mode` = Separated Beams draws a
+  beam per emitter: the FPS fell hard with JDC1 + Color Strike lit ; Single Beam Dynamic Gobo keeps the pixel pattern as one beam.
+- Fixture `PosX` / `RotX`...: assign numbers (`f.PosX = 1.5`, metres / degrees). `f:Set("PosX", "1.5", undo)` did nothing.
