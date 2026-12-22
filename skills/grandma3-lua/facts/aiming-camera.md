@@ -5,7 +5,8 @@ The method worked on grandMA2 (one rig, 14 spots). The geometry and the camera p
 ## Method (same on both consoles)
 1. Take a position preset in which all heads meet on one floor point, and the pan value at which each head points "straight" (pan0).
 2. Place of each head, in units of its height above the floor: r = tan(-tilt), x = r sin(pan - pan0), y = r cos(pan - pan0).
-3. New target = the same point shifted by (dx, dy); height z of the target: divide x and y by (1 - z). Back to angles: pan = atan2(x, y) + pan0, tilt = -atan(hypot(x, y)). Keep the pan turn nearest to the start value, flip at the end stop.
+3. New target = the same point shifted by (dx, dy); height z of the target: divide x and y by (1 - z). Back to angles: pan = atan2(x, y) + pan0, tilt = -atan(hypot(x, y)). Keep the pan turn nearest to the start value and never flip silently (next point).
+   **The move must look right too:** same tilt direction for all heads of a truss (the patch's pan / tilt invert exists for this), no head swinging 180-360 in pan or going over the top while the others move a little. Report the exceptions to the user before storing.
 4. Move ONE head by a known shift, photograph, learn the picture direction and scale. Then all heads.
 5. One photo per head, lit minus dark, shows who misses. Correct those alone.
 6. White, no CTO, gobos open, narrow beam, dimmer 40-60 % (20 % was invisible under stage light). Wait about 3 s before a photo.
