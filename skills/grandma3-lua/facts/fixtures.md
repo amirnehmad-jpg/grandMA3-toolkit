@@ -30,3 +30,8 @@
   imported by MVR came in with it off, so no shadow at all until it was set). Render Quality `Multi LED Beam Mode` = Separated Beams draws a
   beam per emitter: the FPS fell hard with JDC1 + Color Strike lit ; Single Beam Dynamic Gobo keeps the pixel pattern as one beam.
 - Fixture `PosX` / `RotX`...: assign numbers (`f.PosX = 1.5`, metres / degrees). `f:Set("PosX", "1.5", undo)` did nothing.
+- Fixture gives no light in the 3D though its dimmer is up (seen and fixed 23 Dec 2026, 2.5.1.1). Look in the fixture type for: a Color / Gobo channel function with no wheel or an
+  empty one (link a wheel with an "open" slot, set WheelSlotIndex 1) ; `Shutter1` physical range 0..1 with a closed default (1..1 keeps the 3D open, the DMX stays) ;
+  no Beam geometry, or BeamType None. The Zoom function's physical range overrides the beam angle of the geometry.
+- Edit an existing type: `ChangeDestination Root` / `"ShowData"` / `"Patch"` / `"FixtureTypes"`, edit, `ChangeDestination Root`. Work in a copy of the show and compare the presets before / after.
+- A GeometryReference takes `RotY` / `PosZ`: beams of one bar can be spread in the 3D without touching the DMX.

@@ -30,3 +30,5 @@
 - Names: MA DROPS dots from names ("L1.36.1" -> "L1361", cue label "0.25" -> "025"). "Not allowed characters" are changed. Duplicate names get "#2".
   Never read a value back from a name.
 - Lua `GetVar` may return NO value: write `tostring((GetVar(...)))`.
+- `Timer(fn, interval, count)` also works from a `Lua "dofile(..)"` command: timed tests and latency with `Time()` (24 Dec 2026).
+- Group members: `group.SelectionData[i]` = `{sf_index, grid = {x, y, z, ..}}` (the grid is a nested table) ; `GetSubfixture(sf_index).fid`.

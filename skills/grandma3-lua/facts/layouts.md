@@ -28,6 +28,8 @@
 - A layout element's `Action` reads back as a number (Go+ 3, Temp 13, Goto 16).
 - Deleting a sequence also removes its elements from EVERY layout ; storing the same number again does not bring them back: place them again (19 Dec 2026).
 - A sequence that is off has no current cue: with `PreferCueAppearance` its layout button shows MA's striped default picture.
+  `Goto Sequence n Cue x` on the cue it held brings the picture back, but runs the cue's command (24 Dec 2026).
+- `PosY` of an element reads back unsigned: -880 reads 64656 (65536 based).
 
 ## Views, setup, export
 - `object:Export(dir, file)` works for View, Appearance, Configuration, Layout, Page, Stage, Group, Timecode; `Import View 99 /File .. /Path .. /NoConfirm`.
