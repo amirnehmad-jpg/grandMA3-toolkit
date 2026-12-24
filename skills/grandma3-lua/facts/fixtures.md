@@ -35,3 +35,13 @@
   no Beam geometry, or BeamType None. The Zoom function's physical range overrides the beam angle of the geometry.
 - Edit an existing type: `ChangeDestination Root` / `"ShowData"` / `"Patch"` / `"FixtureTypes"`, edit, `ChangeDestination Root`. Work in a copy of the show and compare the presets before / after.
 - A GeometryReference takes `RotY` / `PosZ`: beams of one bar can be spread in the 3D without touching the DMX.
+- How the 3D light edits go (Lua, all run and read back 23 Dec 2026, 2.5.1.1). A fixture type's children by `GetClass()`: `Wheels`, `Models`, `Geometries`, `DMXModes`.
+  - Open wheel: `wh = wheels:Append()`, `wh.name = "C open"`, `wh:Append().name = "open"` ; then per channel function `fn.Wheel = wh`, `fn:Append()` when it has no set,
+    and on each set `s:Set("WHEELSLOTINDEX", "1")`. Default and DMX from / to of the function stayed the same.
+  - Shutter: `fn:Set("PHYSICALFROM", "1")` + `PHYSICALTO "1"`. The 3D then shows no strobe for that type.
+  - Missing beam: `b = geometry:Append("Beam")`, `b.Model = model`, `b.PosZ = -0.05` (in front of the face), then BEAMTYPE, BEAMANGLE, FIELDANGLE, BEAMRADIUS, LUMINOUSINTENSITY by `Set` with text.
+  - Balance between types = `LUMINOUSINTENSITY` + angles of the Beam geometry. Worked by eye in one rig: strobe 60000 at 90 / 120 deg, strobe plate 300000 at 40 / 60, small LED wash 5000.
+    LED walls / floor pixels: BEAMTYPE `Glow` + 300, so they shine without throwing a beam.
+  - Thin LED bar beams: angle 3 / field 4 / radius 0.02 AND the Zoom function's PHYSICALFROM / TO (3..8), else the zoom wins.
+  - Fan: `RotY` on each GeometryReference (15, 7.5, 0, -7.5, -15). Body: models WIDTH / LENGTH / HEIGHT after `Set("DIMENSIONSFOLLOWRATIO", "No")`.
+  - Fixtures in a ring, facing outward: angle a from the back: `PosX = r*sin(a)`, `PosY = r*cos(a)`, `RotZ = -a`, tilt in `RotX`.
