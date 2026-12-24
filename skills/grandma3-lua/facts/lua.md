@@ -24,7 +24,7 @@
 - Iterate pools with `pool:Ptr(i)` for i = 1..Count, or by number `pool[n]` for n = 1..9999 (a `Ptr(Count)` once came back nil; `pools[i]` on DataPools gave nil).
 - Properties: scan `h:PropertyCount()` / `h:PropertyName(i)` for real names, `h:Get(name)` in pcall. Do not guess names.
 - `h:HasActivePlayback()` on a sequence works. `ObjectList("Sequence 5")[1]`, `ObjectList("Page 2.111")[1].Object` (what an executor holds).
-- User variables: `SetUserVariable "X" value` (command); Lua `GetVar(UserVars(), "X")` reads them. `SetVar` with TEXT + read back works (231 chars); writing a NUMBER with SetVar silently fails (assume).
+- User variables: `SetUserVariable "X" value` (command); Lua `GetVar(UserVars(), "X")` reads them. `SetVar` with TEXT + read back works (231 chars); writing a NUMBER with SetVar works too (read back and used by macros, 24 Dec, 2.5.1.1).
   `SetUserVariable "X" <tapped object>` stores NOTHING usable (reads nil) - you cannot capture a tapped object in a variable.
   `GlobalVars()` same API (command `SetGlobalVariable`).
 - Names: MA DROPS dots from names ("L1.36.1" -> "L1361", cue label "0.25" -> "025"). "Not allowed characters" are changed. Duplicate names get "#2".

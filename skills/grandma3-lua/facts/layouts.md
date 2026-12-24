@@ -44,3 +44,4 @@
   Export it to xml and read it - never guess its numbers.
 - If Speed Master 3.1 was renamed, a sequence's `SpeedMaster` must be set by its current name.
 - NEVER run `startshow_import` (deletes library files).
+- Layout element property `Action` reads back as a number: 3 = Go+, 8 = Off (24 Dec, 2.5.1.1). Copy it from an element that works: `e:Set("Action", (ref:Get("Action")))`.

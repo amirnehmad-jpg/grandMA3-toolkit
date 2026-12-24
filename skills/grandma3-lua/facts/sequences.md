@@ -62,3 +62,4 @@
 - FX inside the fixture with the master open: recipe line 1 = the phaser on the instances' group, line 2 (after it) = the masters at 100 with the line property `SelectionMode` "Strict" -> master 100, instances keep the FX.
 - A group with a grid by command: `Grid x/y/0`, `Fixture 501.1`, ... then `Store Group n`.
 - A new sequence has `OffWhenOverridden` Yes: another sequence that takes all its values switches it off for good (a bump by On / Goto ; Temp and Flash did not).
+- MAtricks phase: the output phase of a fixture = its X phase + its Y phase. An offset (a "clock") written to both axes counts twice: keep it on one axis only (proven on the output, 24 Dec, 2.5.1.1).

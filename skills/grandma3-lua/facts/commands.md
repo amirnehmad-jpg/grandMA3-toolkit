@@ -77,3 +77,5 @@
 - `Copy MAtricks a At b /Overwrite` keeps recipe references to b but copies a's name -> relabel. Target needs `At DataPool 2 MAtricks b`.
 - `Copy Appearance a At b /Overwrite` works.
 - Copying a preset inside one DataPool while the original exists: copy gets "#2", relabel only after the original is deleted.
+- A macro line with `Enabled` = false can hold a slow Plugin call for a rare second use of the same button (store / play): another macro switches the lines. Playing such a macro stayed at 34-57 ms (24 Dec).
+- `Goto`-type "conditional" sub-macro numbers built from two user variables (`Go+ DataPool 2 Macro $A$B`) are ADDED as well (24 Dec).
