@@ -11,7 +11,7 @@
   A sequence of ANOTHER DataPool goes on an executor with `Assign DataPool 6 Sequence 2 At Page 1.101` (the executor shows `6.7.2`).
 - Executor key by Lua: `ObjectList("Page 2.201")[1]:Set("KeyPress","Toggle")`. Layout element: `CustomTextSize` takes any number, MA breaks a word wider than the cell ; `CustomTextAlignmentV "Top"` works.
 - `Move Page a At Page b` moves a whole executor page (b must not exist) ; Page 1 comes back empty by itself. Deleting / remaking a sequence empties its executors on every page.
-- Executor properties from Lua: `KeyPress` ("Toggle", "Temp", "Flash"), `Encoder` ("Master", "Temp"), `Fader`, `Height` (1 / 2 rows). Command wing: 101-110 + 201-210 buttons, faders 201-210, 301-310 + 401-410 buttons + knobs, X-keys 291-298 / 191-198.
+- Executor properties from Lua: `KeyPress` ("Toggle", "Temp", "Flash"), `Encoder` ("Master", "Temp"), `Fader`, `Height` (1 / 2 rows). Command wing: 101-110 + 201-210 buttons, faders 201-210, 301-310 + 401-410 buttons + knobs, X-keys 291-298 / 191-198 ; 291-298 HAVE a knob each (told by the operator, 27 Dec 2026).
 - OSC in: `/Fader201` moves the executor of the CURRENT page, `/Key101` presses its key. MIDI remotes take notes / CC only (pitch bend is ignored).
 - A second onPC instance on the same PC uses its own configuration (`onpc/config2`, window title `{1}`) and opens its own last show.
 
