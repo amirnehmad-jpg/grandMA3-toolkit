@@ -35,6 +35,7 @@
 - `object:Export(dir, file)` works for View, Appearance, Configuration, Layout, Page, Stage, Group, Timecode; `Import View 99 /File .. /Path .. /NoConfirm`.
 - Deleting a layout clears it from every view that shows it, and a new layout on the same number does not come back there (27 Dec 2026, 2.5.1.1). Empty it instead: `for i = L:Count(), 1, -1 do L:Delete(i) end`. Repair: on the `WindowLayoutView` of the view, `e[1]:Set("LAYOUT", DataPool().Layouts[n])`.
 - An exported view finds its layouts again when it is imported into the same show (27 Dec 2026).
+- View buttons: `Count()` of a screen = the buttons in use, `MaxCount()` = 300 ; assigning above Count works (27 Dec 2026).
 - Views: `ObjectList("View 1")` (not in DataPool). View buttons: `CurrentProfile().ScreenConfigurations[1][2][screen][button]:Get("OBJECT")`.
 - Windows: `ScreenContents`, X / Y / W / H in half cells (screen = 36 x 20).
 - System Monitor shows Lua errors with file + line; Command Line History does not.

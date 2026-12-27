@@ -60,6 +60,8 @@
 ## Master + instance dimmers (Air 5 Fan: 501 + 501.1-5, each with its own Dimmer; measured 18 Dec 2026)
 - A dimmer value on the masters' group (SelectionMode Normal) reaches the instance dimmers too. A value on instances only leaves the master where it is.
 - FX inside the fixture with the master open: recipe line 1 = the phaser on the instances' group, line 2 (after it) = the masters at 100 with the line property `SelectionMode` "Strict" -> master 100, instances keep the FX.
+- A fixture whose parts have dimmers and the main has none (a strobe with beam / plate / background): a dimmer value, a phaser or a colour on the whole fixtures reaches every part, in step (27 Dec 2026, output read back).
+- Hide one kind of part while an effect runs on the whole fixture: a group of those parts, `Set Group n Property "Mode" "Scaling"`, `FaderMaster Group n At 0`. Steady values and absolute phasers go dark, the other parts keep running ; At 50 = half (27 Dec 2026).
 - A group with a grid by command: `Grid x/y/0`, `Fixture 501.1`, ... then `Store Group n`.
 - A new sequence has `OffWhenOverridden` Yes: another sequence that takes all its values switches it off for good (a bump by On / Goto ; Temp and Flash did not).
 - MAtricks phase: the output phase of a fixture = its X phase + its Y phase. An offset (a "clock") written to both axes counts twice: keep it on one axis only (proven on the output, 24 Dec, 2.5.1.1).
