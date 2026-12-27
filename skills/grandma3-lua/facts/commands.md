@@ -79,3 +79,11 @@
 - Copying a preset inside one DataPool while the original exists: copy gets "#2", relabel only after the original is deleted.
 - A macro line with `Enabled` = false can hold a slow Plugin call for a rare second use of the same button (store / play): another macro switches the lines. Playing such a macro stayed at 34-57 ms (24 Dec).
 - `Goto`-type "conditional" sub-macro numbers built from two user variables (`Go+ DataPool 2 Macro $A$B`) are ADDED as well (24 Dec).
+
+## Users and profiles from Lua (27 Dec 2026, onPC 2.5.1.1)
+- Views, view buttons (`ScreenConfigurations`), special executors (master faders) and the user variables are all inside the user profile: a user with its own profile leaves the others' screens alone.
+- `Store UserProfile "X"` (comes with MA's 12 default views), `Store User "X"` (rights Admin, profile 1), then `user:Set("Profile", profileHandle)` ; `Assign UserProfile ... At User` = Illegal object.
+- `LogIn "X"` works inside a running script: `CurrentUser()`, `UserVars()`, `SetUserVariable` and later OSC commands are the new user's at once.
+- `Copy UserProfile a At UserProfile b` copies the views and buttons but NOT the variables ; an exported profile has an empty `<Variables/>` too. After the copy check both names, `profile:Set("Name", ...)` sets them.
+- `Export View 1 /File "name" /NoConfirm` -> `gma3_library/userprofiles/views` ; with a /Path it failed.
+- Globals do not carry over between parallel runs of one plugin that loads its code from disk: a lock has to be a user variable.
