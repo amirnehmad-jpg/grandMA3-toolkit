@@ -29,3 +29,5 @@
 - `Toggle Page p.x` works as a command for the key of a Toggle executor (verified 24 Dec).
 - Double Go bumps (Go+ on press, Go+ on release) can hang: one lost release and the bump cue stays on while nothing is pressed, another tap ends in the bump cue again. `Off Sequence n` frees it and the next press starts right (seen 24 Dec).
 - A 2-row executor (201 with Height 2): the entry of its upper half (301) is there with a name but `Object` = nil. Not an empty key (read 24 Dec).
+- A fader as the SIZE of an effect: a sequence with a relative phaser, executor property `Fader` = `Temp` (`exec:Set("Fader", "Temp")`, by command `FaderTemp Page p.x At 50`). Read on the output: the swing is linear with the fader (50 = half), 0 switches the sequence off (27 Dec 2026, 2.5.1.1).
+- `Assign Sequence n At Page p.x` on a page that does not exist gave no executor to read: `Store Page p` first (27 Dec 2026).
