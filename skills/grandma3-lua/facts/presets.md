@@ -67,3 +67,4 @@
 - The other way: cue property `AllowDuplicates` "Yes" + the relative line in Part 1 works too, but only after a new Go (a live edit did not show).
 - Phaser recipe `SpeedX` is set in BPM and reads back in Hz ("1200" -> 20.0) ; 1200 BPM is accepted. Measure 2 = 2 beats per loop, so flashes per second = BPM / 120.
 - Reading the output: `Store Preset .. /Output /Selective` + export gives one value per fixture. Without `/Selective` it is one universal value. A value of 0 is left out of the file.
+- Two sequences whose phasers must stay in phase (pan in one, tilt in the other = a circle) but start at different moments: `part:Set("PhaserSync", true)` on the cue part of both. Read on the output: exact in any order and delay ; without it they drift by the start time (27 Dec 2026, 2.5.1.1).

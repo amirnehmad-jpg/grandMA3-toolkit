@@ -31,3 +31,5 @@
 - A 2-row executor (201 with Height 2): the entry of its upper half (301) is there with a name but `Object` = nil. Not an empty key (read 24 Dec).
 - A fader as the SIZE of an effect: a sequence with a relative phaser, executor property `Fader` = `Temp` (`exec:Set("Fader", "Temp")`, by command `FaderTemp Page p.x At 50`). Read on the output: the swing is linear with the fader (50 = half), 0 switches the sequence off (27 Dec 2026, 2.5.1.1).
 - `Assign Sequence n At Page p.x` on a page that does not exist gave no executor to read: `Store Page p` first (27 Dec 2026).
+- `FaderTemp` / a Temp fader starts the cue but does NOT run its cue command (Goto / Go+ does) (27 Dec 2026, 2.5.1.1).
+- Master section faders by command: `Assign Master 3.3 At Special 1` ; `ObjectList("Special n")[1].Object`. Special 1 / 2 default to Master / XFade of the selected sequence, 5 = grand master. They live in the user profile (27 Dec 2026).
