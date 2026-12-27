@@ -22,6 +22,8 @@
 - Two elements at the same place: the later one is normally drawn on top, but MA sometimes drew a PRESET over the macro placed after it, and the press went to the preset (seen 14 Dec, one button, cause unknown). Do not stack a pressable macro exactly over a preset element.
 - A preset element shows its indicator bar (fixtures running it) only from ~40 px height (seen 14 Dec: 10-30 px show nothing).
 - An EMPTY pool slot (e.g. a preset number that holds nothing) cannot be assigned to a layout - check it exists first.
+- `CustomTextSize` from Lua takes a NUMBER (32-96 tried, all read back) ; the string "96" gave Default. Verified 27 Dec 2.5.1.1.
+- A window can be moved into a stored view through the xml: export the view, change X / Y / W / H of its `ViewWidget`, import to a free number, `Copy View a At View b /Overwrite /NoConfirm`: the view buttons that show b keep working. Verified 27 Dec 2.5.1.1.
 - Empty element (frame / title, like StartShow's "XGroup" boxes): `layout:Append()` + PosX/Y/Width/Height + `CustomTextText` + `BorderSize 1`.
 - `layout.CanvasAppearance = appearance` (black canvas). A layout in DataPool 1 shows objects of DataPool 2; element object reads "DataPool 2.9.n" (7 Sequences, 9 Macros, 11 MAtricks).
 - StartShow's user profile gives new elements its own defaults - reset them (layout_element_defaults.xml of the MA install) before a plugin builds layouts.

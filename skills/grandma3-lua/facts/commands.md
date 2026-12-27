@@ -87,3 +87,7 @@
 - `Copy UserProfile a At UserProfile b` copies the views and buttons but NOT the variables ; an exported profile has an empty `<Variables/>` too. After the copy check both names, `profile:Set("Name", ...)` sets them.
 - `Export View 1 /File "name" /NoConfirm` -> `gma3_library/userprofiles/views` ; with a /Path it failed.
 - Globals do not carry over between parallel runs of one plugin that loads its code from disk: a lock has to be a user variable.
+
+## Order inside a macro (27 Dec 2026, onPC 2.5.1.1)
+- A macro called in a line (`Go+ Macro 5 ; Assign Appearance 7 At Macro 9`) ran AFTER the rest of that line: what it set won over the command written behind it. Order matters = write the commands out in the line.
+- `Macro a + b + c If Tag "T"` in one line plays only the tagged macros: a choice of groups on a page needs no waits and no Lua.
