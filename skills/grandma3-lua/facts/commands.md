@@ -87,7 +87,14 @@
 - `Copy UserProfile a At UserProfile b` copies the views and buttons but NOT the variables ; an exported profile has an empty `<Variables/>` too. After the copy check both names, `profile:Set("Name", ...)` sets them.
 - `Export View 1 /File "name" /NoConfirm` -> `gma3_library/userprofiles/views` ; with a /Path it failed.
 - Globals do not carry over between parallel runs of one plugin that loads its code from disk: a lock has to be a user variable.
+- A show saved while another user was logged in opened again as `Admin` (seen once, 28 Dec 2026, 2.5.1.1): other views, and `GetVar(UserVars(), ...)` returned nothing. After a load check `CurrentUser().name` first.
 
 ## Order inside a macro (27 Dec 2026, onPC 2.5.1.1)
 - A macro called in a line (`Go+ Macro 5 ; Assign Appearance 7 At Macro 9`) ran AFTER the rest of that line: what it set won over the command written behind it. Order matters = write the commands out in the line.
 - `Macro a + b + c If Tag "T"` in one line plays only the tagged macros: a choice of groups on a page needs no waits and no Lua.
+
+## Traps (28 Dec 2026, onPC 2.5.1.1)
+- `Property "Enabled" $VAR` with the text "No" in the variable TOGGLES ; use 0 / 1 in the variable.
+- A `Goto` of a picker sequence from another sequence's cue command shows the cue, but the picker's own cue command writes nothing: call macros from the cue command instead.
+- A cue command set by hand needs the full form `Go+ DataPool 2 Macro 5 + 6` ; `Macro 5` alone looks in DataPool 1.
+- MA removes the space after `;` in front of a `$VAR` when a command is stored: compare read-backs without spaces. It also removes "." from appearance names.
