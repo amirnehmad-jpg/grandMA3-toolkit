@@ -15,6 +15,11 @@
 - OSC in: `/Fader201` moves the executor of the CURRENT page, `/Key101` presses its key. MIDI remotes take notes / CC only (pitch bend is ignored).
 - A second onPC instance on the same PC uses its own configuration (`onpc/config2`, window title `{1}`) and opens its own last show.
 
+- An executor key with a command of its own while the fader keeps its object (Lua `Set`, checked on a physical key, 29 Dec 2026, 2.5.1.1): `KeyPress` "Go+", `KeyUseCustomCommand` true, `KeyAddExecutor` false, `KeyCommand` "..." ; the release the same with `KeyUnpress`, `KeyUnpressUseCustomCommand`, `KeyUnpressAddExecutor`, `KeyUnpressCommand`.
+- The second function of a key (MA key held ; Shift on a PC keyboard, from the manual) = the same properties with `MA` in front: `MAKeyPress`, `MAKeyUnpress`, `MAKeyCommand`, `MAEncoder` .. `MAKeyPress` = "Flash" was set and read back (29 Dec 2026), the press itself UNTESTED.
+- `Temp On <sequence>` / `Temp Off <sequence>` as commands = hold and release: on while held, the OffCue fade runs at the release (measured on the output, 29 Dec 2026).
+- `Go+ Page 1.312` and `Go+ Executor 312` over OSC did nothing on an executor that holds a macro ; `Go+ DataPool d Macro n` does (29 Dec 2026).
+
 ## MIDI remotes by command, speed master commands (measured 18 Dec 2026, 2.5.1.1)
 - `Store Remote 2.n`, `Assign <object> At Remote 2.n`, then properties `MIDIChannel`, `MIDIIndex` (= note / CC number), `MIDIType` ("Note" / "Control"), `Key`, `Fader`. One key function per remote, no separate release.
 - `Key` "Temp" on a sequence = on at note on, off at note off. A helper sequence whose cue command = the press and OffCue command = the release gives two actions on one key (about 35 ms slower than the target itself: 50 vs 17 ms).
