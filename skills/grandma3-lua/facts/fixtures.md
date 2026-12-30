@@ -20,6 +20,7 @@
 - Patch from Lua: `Patch()` (= LivePatch; `ShowData().Patch.Stages` is nil). Fixtures `Patch().Stages[1]` child "Fixtures".
   Settable: `PosX/PosY/PosZ`, `RotX/RotY/RotZ`, `FID`, `Patch`, `Mode`, `Layer`. NOT possible: creating fixtures (`Fixtures:Append()` returns nil)
   and changing the type (`Set FixtureType` is silently ignored).
+- `AddFixtures({mode=, amount=, fid=, name=, patch={..}})` (in the manual) CRASHED onPC 2.5.1.1 in the one try, called from a Lua command over OSC with the destination on Stage 1 / Fixtures (cause not known). MA restarts with the last SAVED show: save first, or do not use it.
 - New rigs therefore come in by MVR (Partial Show Read): real GDTFs in the zip, `GDTFMode` = the mode name, `<Addresses><Address break="0">abs</Address>`
   after `UnitNumber` -> fixtures arrive typed, moded and patched.
 - MVR orientation: the 3D camera "Front" looks from -Y, so the audience must be on -Y. An already imported rig turns in place: every fixture
