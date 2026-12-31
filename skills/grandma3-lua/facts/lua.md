@@ -11,7 +11,7 @@
 - Windows: `MessageBox{title, message, commands={{value,name}}, inputs={{name,value}}, states={{name,state}}, selectors=...}`
   -> `.result`, `.inputs[name]`, `.states[name]`. Inputs show alphabetically. `TextInput(title, default)`. `PopupInput{title, caller=displayHandle, items}` returns index AND name (use the name).
 - Selection: `SelectionFirst()` / `SelectionNext(idx)` -> `idx, gridX, gridY, gridZ` (PATCH order); `GetSubfixture(idx)`; `:ToAddr()` -> "Fixture 21.3.1".
-- `GetDMXValue` / `GetDMXUniverse` return nil (or -1) on onPC: never verify by DMX, there is no DMX read-back from Lua. Reading the output another way: `presets.md`.
+- DMX read-back works on onPC (31 Dec 2026, 2.5.1.1, corrects an older note): `GetDMXValue(GetRTChannel(GetUIChannel(ch).rt_index).patch.coarse + 1)` ; `patch.coarse` counts from 0, `GetDMXValue` from 1. 920 of 920 colour channels equalled the output, under 1 ms.
 - Programmer read: `GetProgPhaser(GetUIChannelIndex(SelectionFirst(), GetAttributeIndex("Zoom")), false)[1].absolute` (also `absolute_value`, `channel_function`).
 - Code that must travel with the show (a console without your files): an imported component's code is stored in the show (manual: InStream = Yes), but files it reads
   with `io.open` / `loadfile` are not. Embed the modules as long strings `[=====[ ... ]=====]` in the ONE component file and `load(src, "@name", "t", env)` them;
@@ -32,3 +32,4 @@
 - Lua `GetVar` may return NO value: write `tostring((GetVar(...)))`.
 - `Timer(fn, interval, count)` also works from a `Lua "dofile(..)"` command: timed tests and latency with `Time()` (24 Dec 2026).
 - Group members: `group.SelectionData[i]` = `{sf_index, grid = {x, y, z, ..}}` (the grid is a nested table) ; `GetSubfixture(sf_index).fid`.
+- Names by script (31 Dec 2026, 2.5.1.1): `obj:Set("Name", x)`, ~1500 objects in ~1 s. A name that is in the pool already is counted up ("LOOK 7" -> "LOOK 11", "THRU" -> "THRU#2"): when names trade places, give temporary names first. A cue takes its name from its part: set it on `cue:Children()[1]`, `cue:Set` changes nothing.

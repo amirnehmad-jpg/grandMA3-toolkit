@@ -1,6 +1,7 @@
 # grandMA3 facts: fixture types, gobo pictures, patch, MVR, 3D
 
 ## Fixture types, channel sets, gobo pictures
+- CRASH (31 Dec 2026, 2.5.1.1): changing the DMX mode of patched fixtures from Lua (`ChangeDestination "Patch"`, then `f.ModeDirect = mode`) while their dimmer effect was running: worked once (16 -> 8 pixels), took onPC down the second time (8 -> 16), under 0.1 s after the Patch destination. Change modes by hand in the patch, never from a script in a show that matters. Without the Patch destination the mode simply does not change.
 - Type of a fixture: `GetSubfixture(idx):Get("FixtureType")` (handle; name matching is unsafe - two types can share a name), mode `tonumber(h:Get("Mode"):match("^(%d+)"))`.
   Types: `Patch().FixtureTypes`.
 - Tree: FixtureType -> child "DMXModes" -> mode[modeIdx] -> [1] = DMX channels -> DMXChannel -> LogicalChannel (name = attribute family, e.g. "Gobo1") -> ChannelFunction

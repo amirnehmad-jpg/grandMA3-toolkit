@@ -98,3 +98,5 @@
 - A `Goto` of a picker sequence from another sequence's cue command shows the cue, but the picker's own cue command writes nothing: call macros from the cue command instead.
 - A cue command set by hand needs the full form `Go+ DataPool 2 Macro 5 + 6` ; `Macro 5` alone looks in DataPool 1.
 - MA removes the space after `;` in front of a `$VAR` when a command is stored: compare read-backs without spaces. It also removes "." from appearance names.
+- The macro pool ends at 9999 (31 Dec 2026): `Store Macro 10000` fails.
+- MA adds numbers / variables that stand next to each other with `+` in a command.

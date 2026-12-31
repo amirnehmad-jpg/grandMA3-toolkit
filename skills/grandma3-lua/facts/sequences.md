@@ -65,3 +65,5 @@
 - A group with a grid by command: `Grid x/y/0`, `Fixture 501.1`, ... then `Store Group n`.
 - A new sequence has `OffWhenOverridden` Yes: another sequence that takes all its values switches it off for good (a bump by On / Goto ; Temp and Flash did not).
 - MAtricks phase: the output phase of a fixture = its X phase + its Y phase. An offset (a "clock") written to both axes counts twice: keep it on one axis only (proven on the output, 24 Dec, 2.5.1.1).
+- Fades by command (31 Dec 2026, output read back): `Goto Sequence s Cue n Fade t` and `Off Sequence s Fade t` fade. A recipe changed in the same cue fades too when the `Assign` and the `Goto` stand in ONE line.
+- `Assign Configuration n` on an executor resets its KeyPress and drops a custom key command: set the key after it.

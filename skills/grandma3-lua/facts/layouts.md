@@ -51,3 +51,5 @@
 - NEVER run `startshow_import` (deletes library files).
 - Layout element property `Action` reads back as a number: 3 = Go+, 8 = Off (24 Dec, 2.5.1.1). Copy it from an element that works: `e:Set("Action", (ref:Get("Action")))`.
 - `Export Layout 124 "name.xml" /NoConfirm` writes the layout to `datapools/layouts` of the library (29 Dec 2026, 2.5.1.1).
+- An element that does nothing when pressed: `el:Set("Action", 0)` (31 Dec 2026). The text "None" gives the pool default instead.
+- `Assign Appearance 0 At ...` makes a new empty appearance every time.
