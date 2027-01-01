@@ -47,3 +47,10 @@
   - Thin LED bar beams: angle 3 / field 4 / radius 0.02 AND the Zoom function's PHYSICALFROM / TO (3..8), else the zoom wins.
   - Fan: `RotY` on each GeometryReference (15, 7.5, 0, -7.5, -15). Body: models WIDTH / LENGTH / HEIGHT after `Set("DIMENSIONSFOLLOWRATIO", "No")`.
   - Fixtures in a ring, facing outward: angle a from the back: `PosX = r*sin(a)`, `PosY = r*cos(a)`, `RotZ = -a`, tilt in `RotX`.
+
+## GDTF made by hand, pixels with a virtual dimmer (used on a console 31 Dec 2026)
+- One template geometry "Pixel", a GeometryReference per pixel with `<Break DMXBreak="1" DMXOffset="1+3*i"/>`, and the DMX channels written once on "Pixel".
+- Virtual dimmer: a Dimmer DMXChannel with `Offset=""` on "Pixel", and a Relation per colour: Master = the Dimmer channel, Follower = the colour channel function, `Type="Multiply"`.
+- Patched, and both the pixels and the dimmer of each pixel worked.
+- With a virtual dimmer and 8 bit colour, a limit on the colour does not make a low fade smoother (same step size, fewer steps). With a real dimmer channel it does (deduction).
+- The GDTF folder is a plain zip with `description.xml` in its root.
