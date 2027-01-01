@@ -8,7 +8,7 @@ button,.file{font:inherit;font-weight:600;padding:10px 18px;border:0;border-radi
 .row{border-top:1px solid var(--line);padding:12px 0;display:grid;grid-template-columns:minmax(150px,1fr) 92px auto auto 44px;gap:10px;align-items:end}.row .x{padding:0;width:44px}.ck{display:flex;gap:8px;align-items:center;min-height:44px}.ck>span{margin:0;color:var(--tx)}.fine{display:flex;gap:8px;align-items:center}.fine input[type=number]{width:80px}.more{grid-column:1/-1;display:flex;gap:10px;flex-wrap:wrap}.more label{flex:1 1 120px}
 @media(max-width:620px){.row{grid-template-columns:1fr 84px 44px}.row .x{grid-column:3;grid-row:1}.row>.fine,.row>.ck{grid-row:2}.row>.fine{grid-column:1}.row>.ck{grid-column:2/-1}}
 .bar{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.w{color:var(--ac);margin:6px 0}.e{color:var(--bad);margin:10px 0 0}.e:empty{display:none}.ok{color:#7ddc8a}.dot{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;vertical-align:-1px}button:disabled{opacity:.5}.t{direction:ltr;overflow:auto;max-height:420px;margin:12px 0}table{border-collapse:collapse;width:100%;font-size:14px;direction:ltr;text-align:left}th,td{padding:6px 10px;border-bottom:1px solid var(--line);white-space:nowrap}th{position:sticky;top:0;background:var(--card);color:var(--mut)}code{direction:ltr;unicode-bidi:isolate;font-family:ui-monospace,Consolas,monospace;font-size:14px}summary{cursor:pointer;min-height:44px;padding:9px 0;font-weight:600}ol{margin:0 0 12px;padding-inline-start:22px}
-</style></head><body><main><h1>יוצר פרופילים</h1><p class="mut">עובד בלי אינטרנט. בחר פרמטר, כתוב באיזה ערוץ הוא, ושמור. <span dir="ltr">v0.6</span></p>
+</style></head><body><main><h1>יוצר פרופילים</h1><p class="mut">עובד בלי אינטרנט. בחר פרמטר, כתוב באיזה ערוץ הוא, ושמור. <span dir="ltr">v0.7</span></p>
 <section><h2>הפנס</h2><div class="g"><label><span>יצרן, באנגלית</span><input type="text" class="ltr" id="manu"></label><label><span>שם, באנגלית</span><input type="text" class="ltr" id="name"></label><label><span>כמה פיקסלים (1 = בלי)</span><input type="number" class="ltr" id="n" min="1" max="170" value="1"></label></div>
 <div class="bar"><label class="file s"><input type="file" id="file" accept=".xml,.gdtf">יש לי קובץ של הפנס (GDTF, או XML מגרסה 2)</label></div><label id="mw" hidden style="display:none"><span>מצב DMX</span><select id="mode" class="ltr"></select></label><p class="e" id="e1" role="alert"></p>
 <details><summary>יש לי צילום של החוברת</summary><ol><li>בטלפון, פתח את התמונה וסמן את הטקסט של טבלת הערוצים.</li><li>העתק, והדבק כאן.</li><li>עבור על השורות שנוצרו. הזיהוי לא מושלם.</li></ol><textarea id="txt" aria-label="טקסט מהחוברת" placeholder="1 Pan&#10;2 Pan fine&#10;3 Tilt&#10;4 Dimmer"></textarea><div class="bar"><button id="parse" class="s">מלא ערוצים מהטקסט</button></div><p class="w" id="pm" role="status"></p></details></section>
@@ -177,9 +177,9 @@ function toGDTF(d,stamp){
 const PARAMS=[['Dimmer',[['dim','דימר','Dimmer',/dimmer|dimming|intensity|master/i]]],
 ['Position',[['pan','פאן','Pan',/\bpan\b|x.?axis/i],['tilt','טילט','Tilt',/\btilt\b|y.?axis/i],['panr','פאן, סיבוב אינסופי','PanRotate',/pan.*(endless|contin|infinite|rot)/i],['tiltr','טילט, סיבוב אינסופי','TiltRotate',/tilt.*(endless|contin|infinite|rot)/i],['pfx','אפקט תנועה','PositionEffect',/(movement|pan.*tilt|position) (macro|effect)/i]]],
 ['Gobo',[['gobo','גובו','Gobo1',/gobo/i],['gobor','גובו, אינדקס','Gobo1Pos',/gobo.*(rot|index|spin)|(rot|index).*gobo ?(pos|rot|ind)/i],['gobos','גובו, מהירות סיבוב','Gobo1PosRotate',/gobo.*(rot\w*|spin) speed/i],['gobo2','גובו 2','Gobo2',/gobo ?(wheel)? ?2|(rotating|static) gobo ?2/i],['gobo2r','גובו 2, אינדקס','Gobo2Pos',/gobo ?(wheel)? ?2.*(rot|index|spin)/i],['gobo2s','גובו 2, מהירות סיבוב','Gobo2PosRotate',null],['anim','אנימיישן','AnimationWheel1',/animation/i],['animp','אנימיישן, אינדקס','AnimationWheel1Pos',/animation.*(index|pos)/i],['animr','אנימיישן, מהירות סיבוב','AnimationWheel1PosRotate',/animation.*(rot|speed|spin)/i]]],
-['Color',[['r','אדום','ColorAdd_R',/\bred\b|^r ?\d*$/i],['g','ירוק','ColorAdd_G',/\bgreen\b|^g ?\d*$/i],['b','כחול','ColorAdd_B',/\bblue\b|^b ?\d*$/i],['w','לבן','ColorAdd_W',/\bwhite\b|^w ?\d*$/i],['ww','לבן חם','ColorAdd_WW',/warm ?white|^ww ?\d*$/i],['cw','לבן קר','ColorAdd_CW',/co(ld|ol) ?white|^cw ?\d*$/i],['a','ענבר','ColorAdd_RY',/\bamber\b|^a ?\d*$/i],['lime','ליים','ColorAdd_GY',/\blime\b/i],['uv','UV','ColorAdd_UV',/\buv\b|ultra ?violet|purple|violet/i],['c','ציאן','ColorSub_C',/\bcyan\b/i],['m','מג׳נטה','ColorSub_M',/\bmagenta\b/i],['y','צהוב','ColorSub_Y',/\byellow\b/i],['color','גלגל צבע','Color1',/colou?r ?(wheel|disk)|^colou?rs?( ?1)?$/i],['color2','גלגל צבע 2','Color2',/colou?r ?(wheel)? ?2/i],['cmac','מאקרו צבע','ColorMacro1',/colou?r (macro|preset|function|change|jump|program)/i],['cto','טמפרטורה, CTO','CTO',/\bcto\b/i],['ctc','טמפרטורה, CTC','CTC',/\bctc\b|\bcct\b|colou?r temp/i],['ctb','טמפרטורה, CTB','CTB',/\bctb\b/i],['tint','טינט','Tint',/\btint\b|green.?magenta/i],['hue','גוון','HSB_Hue',/\bhue\b/i],['sat','רוויה','HSB_Saturation',/saturation/i]]],
+['Color',[['r','אדום','ColorAdd_R',/\bred\b|^r ?\d*$/i],['g','ירוק','ColorAdd_G',/\bgreen\b|^g ?\d*$/i],['b','כחול','ColorAdd_B',/\bblue\b|^b ?\d*$/i],['w','לבן','ColorAdd_W',/\bwhite\b|^w ?\d*$/i],['ww','לבן חם','ColorAdd_WW',/warm ?white|^ww ?\d*$/i],['cw','לבן קר','ColorAdd_CW',/co(ld|ol) ?white|^cw ?\d*$/i],['a','ענבר','ColorAdd_RY',/\bamber\b|^a ?\d*$/i],['lime','ליים','ColorAdd_GY',/\blime\b/i],['uv','UV','ColorAdd_UV',/\buv\b|ultra ?violet|purple|violet/i],['c','ציאן','ColorSub_C',/\bcyan\b/i],['m','מג׳נטה','ColorSub_M',/\bmagenta\b/i],['y','צהוב','ColorSub_Y',/\byellow\b/i],['color','גלגל צבע','Color1',/colou?r ?(wheel|disk)|^colou?rs?( ?1)?$/i],['color2','גלגל צבע 2','Color2',/colou?r ?(wheel)? ?2/i],['cmac','מאקרו צבע','ColorMacro1',/(colou?r|rgbw?) (macro|preset|function|change|jump|program)/i],['cto','טמפרטורה, CTO','CTO',/\bcto\b/i],['ctc','טמפרטורה, CTC','CTC',/\bctc\b|\bcct\b|colou?r temp/i],['ctb','טמפרטורה, CTB','CTB',/\bctb\b/i],['tint','טינט','Tint',/\btint\b|green.?magenta/i],['hue','גוון','HSB_Hue',/\bhue\b/i],['sat','רוויה','HSB_Saturation',/saturation/i]]],
 ['Beam',[['strobe','שאטר / סטרוב','Shutter1',/strobe|shutter|flash/i],['srate','קצב סטרוב','StrobeRate',/(strobe|flash) (rate|speed|freq)/i],['sdur','משך סטרוב','StrobeDuration',/duration/i],['iris','איריס','Iris',/\biris\b/i],['frost','פרוסט','Frost1',/\bfrost\b|diffus/i],['frost2','פרוסט 2','Frost2',/frost ?2|heavy frost/i],['prism','פריזמה','Prism1',/prism/i],['prismr','פריזמה, אינדקס','Prism1Pos',/prism.*(rot|index|spin)/i],['prisms','פריזמה, מהירות סיבוב','Prism1PosRotate',/prism.*(rot\w*|spin) speed/i],['prism2','פריזמה 2','Prism2',/prism ?2/i],['prism2r','פריזמה 2, אינדקס','Prism2Pos',/prism ?2.*(rot|index|spin)/i],['effect','אפקט','Effects1',/effect|program|auto|macro|chase|pattern/i],['effs','אפקט, מהירות','Effects1Rate',/(effect|program|auto|macro|chase|pattern).*speed|^speed$/i],['efff','אפקט, פייד','Effects1Fade',/(effect|program|auto|macro|chase|pattern).*fade/i],['effect2','אפקט 2','Effects2',/effect ?2/i]]],
-['Programs',[['prog1','תוכנית 1','Program1',/effect|program|auto|macro|chase|pattern/i],['prog1s','מהירות תוכנית 1','Program1Speed',/(effect|program|auto|macro|chase|pattern).*speed|^speed$/i],['prog1f','פייד תוכנית 1','Program1Fade',/(effect|program|auto|macro|chase|pattern).*(fade|transition)/i],['prog1d','כיוון תוכנית 1','Program1Dir',/(effect|program|auto|macro|chase|pattern).*(direction|reverse|invert)/i],['prog2','תוכנית 2','Program2',/(effect|program|macro|chase|pattern) ?2/i],['prog2s','מהירות תוכנית 2','Program2Speed',/(effect|program|macro|chase|pattern) ?2.*speed/i],['prog2f','פייד תוכנית 2','Program2Fade',/(effect|program|macro|chase|pattern) ?2.*(fade|transition)/i],['prog2d','כיוון תוכנית 2','Program2Dir',/(effect|program|macro|chase|pattern) ?2.*(direction|reverse|invert)/i]]],
+['Programs',[['prog1','תוכנית 1','Program1',/fx\b|effect|program|auto|macro|chase|pattern/i],['prog1s','מהירות תוכנית 1','Program1Speed',/(effect|program|auto|macro|chase|pattern).*speed|^speed$/i],['prog1f','פייד תוכנית 1','Program1Fade',/(effect|program|auto|macro|chase|pattern).*(fade|transition)/i],['prog1d','כיוון תוכנית 1','Program1Dir',/(effect|program|auto|macro|chase|pattern).*(direction|reverse|invert)/i],['prog2','תוכנית 2','Program2',/(effect|program|macro|chase|pattern) ?2/i],['prog2s','מהירות תוכנית 2','Program2Speed',/(effect|program|macro|chase|pattern) ?2.*speed/i],['prog2f','פייד תוכנית 2','Program2Fade',/(effect|program|macro|chase|pattern) ?2.*(fade|transition)/i],['prog2d','כיוון תוכנית 2','Program2Dir',/(effect|program|macro|chase|pattern) ?2.*(direction|reverse|invert)/i]]],
 ['Focus',[['focus','פוקוס','Focus1',/\bfocus\b/i],['zoom','זום','Zoom',/\bzoom\b/i]]],
 ['Control',[['control','ריסט / שליטה','Control1',/control|reset|function|setting|special/i],['speed','מהירות תנועה','PositionMSpeed',/(pan.*tilt|p ?\/ ?t|xy|motor|movement|moving|axis).*(speed|time)|speed of pan/i],['curve','עקומת דימר','DimmerCurve',/dimmer (curve|mode|speed|response)/i],['freq','תדר לד','LEDFrequency',/(led|pwm|refresh).*(freq|rate)|\bpwm\b/i],['fan','מאוורר','FanMode',/\bfans?\b/i],['lamp','מנורה','LampControl',/\blamp\b/i],['fog','עשן','Fog1',/\bfog\b|smoke/i],['haze','הייזר','Haze1',/\bhaze/i]]],
 ['Shapers',[...[1,2,3,4].flatMap(n=>['A','B'].map(s=>['bl'+n+s,'להב '+n+s,'Blade'+n+s,new RegExp('(blade|shutter blade|frame) ?'+n+' ?'+s,'i')])),['srot','סיבוב להבים','ShaperRot',/(blade|fram|shaper).*rot/i],['smac','מאקרו להבים','ShaperMacros',/(blade|fram|shaper).*macro/i]]]];
@@ -215,18 +215,51 @@ function rowsToFixture(rows,o){
   if(use.length){const p=use.includes(pix);use.forEach(L=>L.unshift(vd()));d.info=p&&real?'יש דימר כללי, ונוסף דימר וירטואלי לכל פיקסל. כדי לקבל אור צריך להעלות את שניהם.':p&&use.length>1?'נוסף דימר וירטואלי לכל פיקסל ולצבע הכללי.':p?'אין ערוץ דימר, אז נוסף דימר וירטואלי לכל פיקסל.':'אין דימר לצבע הכללי, אז נוסף לו דימר וירטואלי.'}
   dup(d);check(d);d.mode=clean(o.mode)||d.foot+'CH';return d;
 }
+// words of the table head, also when the phone reads them a little wrong (Channe, Functior)
+const HEAD=/^(ch|chan\w*|val\w*|functi\w*|descri\w*|features?|dmx( \w+){0,2}|percent\w*|mode|notes?)[.:]?$/i;
+// names without a number of their own: what the phone gives when it reads every cell of the table by itself
+function readCells(L){
+  const all=L.filter(s=>!/^\d/.test(s)&&/[a-z].*[a-z]/i.test(s)&&!HEAD.test(s)),known=all.filter(guess);
+  // how many channels the table has: by the numbers standing alone, and by the 000-255 cells
+  let N=0;for(const s of L)if(/^\d{1,3}$/.test(s)&&+s>N&&+s<=N+3)N=+s;
+  const R=L.filter(s=>/^0{1,3} ?[-–~] ?255$/.test(s)).length,E=[N,R].filter(x=>x>1);
+  // several rows that came as one line: cut after the word that ends a name, used only when the count then fits exactly
+  const cut=A=>A.flatMap(s=>{const p=s.split(/(?<=\b\w*(?:fx|speed|macros?|dimmer|effects?|programs?|direction|shutter|strobe|red|green|blue|white|amber))\s+(?=[a-z])/i);return p.length>2?p:[s]});
+  for(const A of[all,cut(all),known,cut(known)])if(E.includes(A.length))return{names:A,skip:all===A||A.length>=all.length?[]:all.filter(s=>!A.includes(s)),want:0};
+  const want=Math.max(0,...E),A=want&&all.length<want?all:known;
+  return{names:A,skip:all.filter(s=>!A.includes(s)),want};
+}
+// what a name means next to the others
+function settle(rows){
+  const has=k=>rows.some(r=>r.k===k),own=(r,grp)=>{r.k='other';r.name=clean(r.raw.replace(/\d+ ?[-–] ?\d+ ?%.*$/,'')).slice(0,24)||'Channel '+r.ch;r.grp=grp};
+  const note=[];
+  if(has('y')&&has('r')&&has('g')&&has('b')&&!has('c')&&!has('m')&&!has('a')){rows.forEach(r=>{if(r.k==='y')r.k='a'});note.push('צהוב ליד RGB נרשם כענבר.')}
+  for(const px of[false,true]){const Q=rows.filter(r=>r.px===px),seen=new Set;let cur=0,prev=null;
+    const sh=Q.find(r=>r.k==='strobe'&&/shutter/i.test(r.raw)&&!/strobe/i.test(r.raw)),st=Q.find(r=>r.k==='strobe'&&/strobe/i.test(r.raw));if(sh&&st&&!Q.some(r=>r.k==='srate'))st.k='srate';
+    for(const r of Q){
+      const near=prev&&/^prog/.test(prev.k);prev=r;
+      if(r.k==='other'&&cur&&near&&/\bspeed\b/i.test(r.raw))r.k='prog1s';
+      const m=r.k.match(/^prog([12])([sfd]?)$/);
+      if(m){if(m[1]==='2')cur=2;else if(!m[2])cur++;
+        const n=m[1]==='2'||!m[2]?cur:near?Math.min(cur,2)||1:1;if(n>2||seen.has('prog'+n+m[2])){own(r,'Beam');continue}r.k='prog'+n+m[2];if(r.k!=='other')r.name=''}
+      else if(r.k==='dim'&&seen.has('dim')){own(r,'Dimmer');continue}
+      seen.add(r.k)}}
+  rows.forEach(r=>delete r.raw);return note;
+}
 // text copied from a photo of a manual -> rows
 function readText(t){
-  const L=t.split(/\n/).map(s=>s.replace(/[|\t]+/g,' ').replace(/\s+/g,' ').trim()).filter(Boolean),rows=[];let last=0;
+  let L=t.split(/\n/).map(s=>s.replace(/[|\t]+/g,' ').replace(/\s+/g,' ').trim()).filter(Boolean),rows=[],warn=[];let last=0;
+  // a second mode on the same page: only the first one
+  {let k=0;const z=L.findIndex(s=>{if(guess(s)&&!HEAD.test(s))k++;return k>1&&/^\d{1,3} ?-? ?ch\w*\b.*mode/i.test(s)});if(z>0){L=L.slice(0,z);warn.push('יש בטקסט יותר ממוד אחד, לקחתי רק את הראשון.')}}
   const put=(ch,ch2,name)=>{const k0=guess(name),fine=/\bfine\b|16 ?bit|\blsb\b/i.test(name);
     if(fine){const r=[...rows].reverse().find(r=>!r.fine&&(!k0||r.k===k0));if(r){r.fine=ch;return}}
-    rows.push({k:k0||'other',ch,fine:ch2||0,name:k0?'':clean(name).slice(0,24)||'Channel '+ch,px:false,open:0,from:k0==='strobe'?10:0,to:255})};
+    rows.push({raw:name,k:k0||'other',ch,fine:ch2||0,name:k0?'':clean(name).slice(0,24)||'Channel '+ch,px:false,open:0,from:k0==='strobe'?10:0,to:255})};
   for(const s of L){const m=s.match(/^(?:ch(?:annel)?\.? ?)?(\d{1,3})(?: ?[-–\/&,+] ?(\d{1,3}))?(?!\d) ?[:.)\-–=]* ?(.*)$/i);if(!m)continue;
-    const a=+m[1],b=m[2]?+m[2]:0,nm=m[3].trim();if(!/[a-z]/i.test(nm)||a<=last||a>last+3||(b&&b!==a+1))continue;put(a,b,nm);last=b||a}
-  if(rows.length<2){rows.length=0;last=0;for(const s of L){if(/^\d/.test(s)||!guess(s))continue;put(++last,0,s)}}
+    const a=+m[1],b=m[2]?+m[2]:0,nm=m[3].trim();if(!/[a-z]/i.test(nm)||HEAD.test(nm)||a<=last||a>last+3||(b&&b!==a+1))continue;put(a,b,nm);last=b||a}
+  if(rows.length<2){rows.length=0;last=0;const c=readCells(L);c.names.forEach(s=>put(++last,0,s));if(c.skip.length)warn.push('לא נכנסו: '+c.skip.slice(0,6).join(', ')+'.');if(c.want&&c.want!==c.names.length)warn.push(`בטבלה יש כנראה ${c.want} ערוצים ויצאו ${c.names.length}. המספרים יכולים להיות מוזזים, בדוק מול החוברת.`)}
   let best=null;for(let w=3;w<=12;w++)for(let i=0;i+2*w<=rows.length;i++){const same=(x,y)=>rows[x]&&rows[y]&&rows[x].k===rows[y].k&&rows[x].k!=='other'&&rows[y].ch-rows[x].ch===rows[i+w].ch-rows[i].ch;let n=1;while([...Array(w)].every((_,q)=>{const y=i+n*w+q;return rows[y]&&rows[y].k===rows[i+q].k&&rows[y].k!=='other'&&rows[y].ch-rows[i+q].ch===n*(rows[i+w].ch-rows[i].ch)}))n++;if(n>1&&(!best||n*w>best.n*best.w))best={i,w,n}}
   let n=1;if(best){for(let q=0;q<best.w;q++)rows[best.i+q].px=true;rows.splice(best.i+best.w,(best.n-1)*best.w);n=best.n}
-  return{rows,n};
+  warn.push(...settle(rows));return{rows,n,warn};
 }
 function crc(b){let c,t=crc.t;if(!t){t=crc.t=[];for(let n=0;n<256;n++){c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}}c=-1;for(const x of b)c=t[(c^x)&255]^(c>>>8);return(c^-1)>>>0}
 function zip(name,text){const e=new TextEncoder,n=e.encode(name),b=e.encode(text),c=crc(b);
@@ -345,7 +378,7 @@ $('rows').addEventListener('input',e=>{const el=e.target,f=el.dataset.f;if(!['ch
 $('rows').addEventListener('click',e=>{if(e.target.dataset.del===undefined)return;rows.splice(+e.target.closest('.row').dataset.i,1);draw()});
 $('n').oninput=$('lv').onchange=()=>draw();$('manu').oninput=$('name').oninput=()=>rows.length&&live();
 $('ex').onclick=()=>{mw(false);$('manu').value='HIKI Astera';$('name').value='Titan Tube 16px';$('n').value=16;rows=[['r',1],['g',2],['b',3],['strobe',49]].map(([k,ch])=>({k,ch,fine:0,name:'',px:k!=='strobe',open:0,from:7,to:255}));draw()};
-$('parse').onclick=()=>{const t=readText($('txt').value);if(!t.rows.length){$('pm').textContent='לא מצאתי ערוצים בטקסט. כל שורה צריכה מספר ושם.';return}rows=t.rows;$('n').value=t.n;$('pm').textContent=`נוצרו ${rows.length} שורות`+(t.n>1?`, ו-${t.n} פיקסלים`:'')+'. עבור עליהן לפני שמורידים.';draw()};
+$('parse').onclick=()=>{const t=readText($('txt').value);if(!t.rows.length){$('pm').textContent='לא מצאתי ערוצים בטקסט. כל שורה צריכה מספר ושם.';return}rows=t.rows;$('n').value=t.n;$('pm').textContent=`נוצרו ${rows.length} שורות`+(t.n>1?`, ו-${t.n} פיקסלים`:'')+'. '+t.warn.map(w=>w+' ').join('')+'עבור עליהן לפני שמורידים.';draw()};
 let src=null;const mw=on=>{$('mw').hidden=!on;$('mw').style.display=on?'block':'none'};
 const opened=d=>{rows=[];draw();show(d)};
 $('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';$('e1').textContent='';src=null;mw(false);if(!f)return;try{const buf=await f.arrayBuffer(),z=new Uint8Array(buf);
