@@ -54,3 +54,5 @@
 - Patched, and both the pixels and the dimmer of each pixel worked.
 - With a virtual dimmer and 8 bit colour, a limit on the colour does not make a low fade smoother (same step size, fewer steps). With a real dimmer channel it does (deduction).
 - The GDTF folder is a plain zip with `description.xml` in its root.
+- A bar hung the wrong way round = a second DMX mode with its own geometry tree: same GeometryReference order, only the `DMXOffset` values reversed.
+  Changed in the patch from the normal to the reversed mode (onPC 2.5.1, 2 Jan 2027, 10 pixels with one dimmer each): a running chase carried on, the layout stayed the same, the DMX channels ran in the opposite order.
