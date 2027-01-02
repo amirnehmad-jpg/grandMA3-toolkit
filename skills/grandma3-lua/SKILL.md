@@ -14,7 +14,7 @@ Versions: onPC 2.5.0.3 and 2.5.1.x (dates are 2026). "UNTESTED" = never run on a
 | `facts/commands.md` | command line and macro behaviour, macro timing, variables, tags, Load / Goto / `Go+ Loaded`, Store / Copy with a tap |
 | `facts/sequences.md` | cues, recipes, MAtricks, priority, bumps, relative dimmer FX, ReSync, master + instance dimmers |
 | `facts/presets.md` | storing and copying presets, attributes, phasers and phaser recipes, colour FX, filters, reading the output from Lua |
-| `facts/fixtures.md` | fixture type tree, channel sets, gobo pictures, patch, MVR, 3D orientation and shadows |
+| `facts/fixtures.md` | fixture type tree, channel sets, gobo pictures, patch, DMX curves, MVR, 3D orientation and shadows |
 | `facts/layouts.md` | images, appearances, symbols, layout elements, views, export, MA's StartShow |
 | `facts/executors-midi.md` | masters, executors, pages, command wing numbers, MIDI remotes, APC40 mkII pads and colours |
 | `facts/timecode-media.md` | timecode, sound, video, bitmaps, lyric timing |

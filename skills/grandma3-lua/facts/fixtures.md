@@ -56,3 +56,15 @@
 - The GDTF folder is a plain zip with `description.xml` in its root.
 - A bar hung the wrong way round = a second DMX mode with its own geometry tree: same GeometryReference order, only the `DMXOffset` values reversed.
   Changed in the patch from the normal to the reversed mode (onPC 2.5.1, 2 Jan 2027, 10 pixels with one dimmer each): a running chase carried on, the layout stayed the same, the DMX channels ran in the opposite order.
+
+## DMX curves from Lua (all run and read back 2 Jan 2027, onPC 2.5.1.1)
+- Outside the patch everything is locked and SILENT: `Patch().DmxCurves:Append()` returns nil, writing `DmxCurve` of an RTChannel (a Parameter List line) changes nothing, no error.
+- Way in: `ChangeDestination Root` / `"ShowData"` / `"Patch"` / `"DmxCurves"`. The edited patch is a second tree (`CmdObj().Destination:ToAddr()` = Root 14.10.1, live = 14.9.1), and `Patch()` then points to it. `ChangeDestination Root` saves. Programmer values stayed. Always leave it, also after an error.
+- Make one: `c = Patch().DmxCurves:Append()` (MinMax by default), `c.name = "X"`, its point named "Max" `.Out = n`, 24 bit: DMX 70 = 70 * 0x10101. Read back `MAXY`.
+- A new curve has `CURVEINDEX` -1 until the patch is saved: make it, leave, enter again, then assign.
+- Assign per fixture: `rtChannel.DmxCurve = <CURVEINDEX>`, a NUMBER (0 = first curve). -1 = follow the fixture type. A number without a curve = "None". Names and handles are ignored (reads "").
+- Channels of the edited patch: `FromAddr("14.10.9." .. i)` for i = 1..Count+1, match by FID + `CHANNELNAME` + `COARSE`. The last number of its ToAddr is one below i and equals the live one. `RTChannels:Ptr(i)` is nil for most.
+  Live handles: `GetRTChannels(subfixture index, true)`; read them again after the patch was saved.
+- Coarse + fine are ONE RTChannel, one curve: DMX sheet with top 70, value 1 % = coarse 0, fine 179. At full both bytes are equal (70 / 70), that is not an error.
+- Removing curves with `DmxCurves:Remove(i)` silently took ANOTHER curve off all channels that used it. Assign again after any removal.
+- Writing 32 channels takes about 0.1 s. Not tried while an effect runs (see the CRASH note above).
